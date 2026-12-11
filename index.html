@@ -51,11 +51,27 @@ a,button{color:inherit;font:inherit;text-decoration:none;background:none;border:
 .rows .row{display:grid;grid-template-columns:7.5em 1fr;gap:4px 16px;padding:14px 0;border-bottom:1px solid var(--line)}
 .rows b{font-weight:500;font-size:clamp(18px,2.2vw,26px);letter-spacing:-.02em}
 .rows span{color:var(--dim)}
-.rows .row span:last-child{grid-column:2}
+.rows .row>span{grid-column:2}
+.rd{color:var(--dim);font-size:13px;line-height:1.5}
 .sk{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
 .sk li{border:1px solid var(--line);border-radius:99px;padding:8px 18px;font-size:16px}
 .item .ph{background:radial-gradient(circle 220px at var(--mx,50%) var(--my,50%),#34342f 0,#0e0e0e 100%)}
-.item .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.grid{align-items:start}
+.item .ph img{position:static;width:100%;height:auto;object-fit:contain;display:block;background:#0c0a0e}
+.item .ph:has(img){aspect-ratio:auto}
+.item.w .ph:has(img){aspect-ratio:auto;height:auto}
+.wlist{margin:0 0 8px}
+.wrow{display:grid;grid-template-columns:110px 1fr auto;gap:16px;align-items:center;padding:12px 2px;border-bottom:1px solid var(--line)}
+.wthumb{position:relative;width:110px;aspect-ratio:4/3;background:#111;border:1px solid var(--line);overflow:hidden}
+.wthumb img{width:100%;height:100%;object-fit:cover;display:block}
+.wplay{position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:rgba(0,0,0,.55);border:1px solid rgba(232,232,228,.4)}
+.wplay:after{content:"";position:absolute;left:11px;top:8px;border-left:9px solid #e8e8e4;border-top:6px solid transparent;border-bottom:6px solid transparent}
+.wmeta b{font-size:17px;font-weight:500;letter-spacing:-.01em}
+.wmeta small{display:block;color:var(--dim);font-size:13px;margin-top:3px;line-height:1.45}
+.warr{color:var(--dim);font-size:18px}
+.wrow:hover .wmeta b{color:var(--acc)}
+.wrow:hover .warr{color:var(--acc)}
+@media (max-width:640px){.wrow{grid-template-columns:84px 1fr auto}.wthumb{width:84px}.wmeta b{font-size:15px}}
 .ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#000}
 .item .ph{position:relative;overflow:hidden}
 .ph .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:opacity .35s}
@@ -180,42 +196,38 @@ var S=[
   {text:"pole30 — световая инсталляция о городе как игре. на цилиндрическом экране — простая графика из точек и штрихов: волны, следы, траектории, словно минимальная карта, на которой город записывает каждый шаг. работа выросла из концепции «цифровой след» конкурса digital-step.art: город можно прочитать как последовательность ходов, где данные о совершённом действии влияют на то, что произойдёт дальше. где проходит граница между самостоятельным выбором человека, правилами городской среды и цифровыми подсказками? и всегда ли цифровой след идёт за человеком — или однажды человек начинает следовать за своим следом? победитель конкурса digital-step.art · показ в сколково · декабрь 2026"}
  ]},
 ]},
-{id:"models",a:"#c23b8f",t:"Макеты",n:"Кинетический дипломный макет «Сон Гулливера» — на видео механика в движении: механизмы дышат, голова поднимается из люльки. дальше — макет зала РАМТ и курсовая к опере.",flip:{n:56,pre:"gul-",t:"презентация вкр · от эскизов роланда ольбетера до рабочих чертежей, сметы и гастрольной документации · листайте"},g:[
- {items:[
-  {vid:1,img:"gulliver-poster.jpg",src:"gulliver.mp4",c:"сон гулливера · видео кинетического макета · диплом МХАТ · 2026"},
-  {img:"gulliver-2.jpg",c:"сон гулливера · общий вид макета"},
-  {img:"gulliver-1.jpg",c:"сон гулливера · механика макета"},
-  {img:"ramt.jpg",c:"зал РАМТ 1:50 · постоянная экспозиция у кассы · 2025"},
-  {img:"norma.jpg",c:"норма · макет к опере · курсовая · 2025"}]}
-]},
 {id:"exhibitions",a:"#d0344f",t:"Выставки",n:"Где показывались макеты и инсталляции.",rows:[
  ["сейчас","ВЫПУСК26 — «Сон Гулливера»","арт-паркинг «Зарядье», Москва","vypusk26"],
  ["2026","Механика сценического пространства — технический директор выставки","фойе РАМТ, Москва","mechanics"],
  ["постоянно","Макет зрительного зала РАМТ 1:50","касса РАМТ, Москва","ramt-model"],
  ["2024","Выставка курсовых макетов — «Дневник Сатаны»","«Хорошкола», Москва","kurs2024"],
  ["2022","Забыть — значит быть — инсталляция «Синдром потери кота»","ЦТИ «Фабрика», Москва","factory2022"]]},
-{id:"labs",a:"#6d63ff",t:"Лаборатории",n:"Резиденции и лаборатории, где спектакль собирают вместе с учёными.",g:[
- {items:[
-  {id:"bdt-mipt",img:"forest-route.jpg",c:"театр. искусство. наука · БДТ × МФТИ · резидент, художник-постановщик · 2026"},
-  {id:"vedogon",c:"театр + наука · ведогонь-театр, зеленоград · художник-сценограф · показ — февраль 2027"}]}
-]},
-{id:"cv",a:"#b01e45",t:"Опыт и навыки",cv:true,n:"Сценограф, медиахудожник и художник-технолог сцены. Работаю на стыке театра, робототехники и науки.\nБакалавриат — Школа-студия МХАТ, специальность «Художник-технолог сцены»: проектирование декораций, документация для постановочных цехов, 3D-моделирование и макетирование. Сейчас — магистратура Art & Science в ИТМО.",
+{id:"cv",a:"#b01e45",t:"Опыт и навыки",cv:true,n:"Сценограф, медиахудожник и художник-технолог сцены. Работаю на стыке театра, робототехники и науки.",
 exp:[
- ["2026 — сейчас","Художник-технолог","Театрально-производственные мастерские «Сценографика»"],
- ["2025 — сейчас","Заместитель технического директора","Театральное агентство Entracte"],
- ["2026","Преддипломная практика","LYM Robots"],
- ["2025–2026","Художник-технолог сцены","Театр на Малой Бронной"],
- ["2023","Помощник технического директора","Фестиваль «Territory.Kids»"]],
+ ["2026 — сейчас","Художник-технолог","Театрально-производственные мастерские «Сценографика»","Ведение проектной документации для театральных производств, координация постановочных цехов и технологическая разработка художественных решений для декораций."],
+ ["2025 — сейчас","Заместитель технического директора","Театральное агентство Entracte","Технологическая разработка декораций, планирование и координация производства, документация и коммуникация с постановочными цехами."],
+ ["2026","Преддипломная практика","LYM Robots","Разработка головы для гуманоидного робота Unitree G1. Программирование UR-роботов и работа с промышленными манипуляторами KUKA."],
+ ["2025–2026","Художник-технолог сцены","Театр на Малой Бронной","Документация и сборка макетов, монтаж выставки «Механика сценического пространства» в фойе РАМТ, подготовка спектаклей к гастролям."]
+],
+labs:[
+ ["2026","театр. искусство. наука — резидент, художник-постановщик «глаз/с леса»","БДТ × МФТИ · лес Комарово","bdt-mipt"],
+ ["2027","театр + наука — художник-сценограф","ведогонь-театр, зеленоград · показ — февраль 2027","vedogon"]],
+edu:[
+ ["2026–2028","Магистратура · Art & Science","ИТМО, Санкт-Петербург"],
+ ["2022–2026","Бакалавриат · «Художник-технолог сцены»","Школа-студия МХАТ, Москва · GPA 4.9/5"],
+ ["2026","Kafedra, школа дизайна и мультимедиа · грант Dreamlaser","Multimedia Art Foundation"],
+ ["2026","Kafedra, школа дизайна и мультимедиа","интенсив «от идеи до концепции мультимедийной инсталляции»"]],
 skills:["Сценография и свет — работа со светом, световые решения и партитуры","Технологическая разработка — декорации и механизмы, AutoCAD, SolidWorks, расчёты","Макеты и 3D-печать — полный цикл: FDM-печать, доработка, покраска","Кинетика и робототехника — сервоприводы, Arduino, механизмы","Медиа — TouchDesigner, Max/MSP, Resolume","3D-визуализация — Blender, Cinema 4D, SketchUp","Рабочая документация — чертежи для постановочных цехов, спецификации","Art & Science — нейросети, цифровые инструменты, исследование"]}
 ];
 var app=document.getElementById("app");
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
-function cnt(s){if(s.cv)return"CV";if(s.rows)return s.rows.length;return s.g.reduce(function(a,x){return a+x.items.length},0)}
+function cnt(s){if(s.cv)return"CV";if(s.rows)return s.rows.length;if(LISTS[s.id])return LISTS[s.id].reduce(function(a,g){return a+g[1].length},0);return s.g.reduce(function(a,x){return a+x.items.length},0)}
 function home(){
 app.innerHTML='<section class="home"><div class="fig lit"><img src="portrait.jpg" alt=""></div><ul class="menu">'+S.map(function(s){return '<li><a href="#'+s.id+'" data-a="'+s.a+'"><span class="t lit">'+esc(s.t)+'</span><small>'+cnt(s)+'</small></a></li>'}).join("")+'</ul></section>';
 }
 function row(r){return r?'<div class="rows">'+r.map(function(x){var inner='<span>'+esc(x[0])+'</span><b>'+esc(x[1])+'</b><span>'+esc(x[2])+'</span>';return x[3]?'<a class="row" href="#'+x[3]+'">'+inner+'</a>':'<div class="row">'+inner+'</div>'}).join('')+'</div>':''}
-function cvp(s){return '<h2 class="grp">Опыт</h2>'+row(s.exp)+'<h2 class="grp">Навыки</h2><ul class="sk">'+s.skills.map(function(k){var p=k.split(' — ');return '<li><b>'+esc(p[0])+'</b>'+(p[1]?' — '+esc(p[1]):'')+'</li>'}).join('')+'</ul>'}
+function rowExp(r){return '<div class="rows">'+r.map(function(x){return '<div class="row"><span>'+esc(x[0])+'</span><b>'+esc(x[1])+'</b><span>'+esc(x[2])+'</span>'+(x[3]?'<span class="rd">'+esc(x[3])+'</span>':'')+'</div>'}).join('')+'</div>'}
+function cvp(s){return '<h2 class="grp">Образование</h2>'+rowExp(s.edu)+'<h2 class="grp">Опыт</h2>'+rowExp(s.exp)+'<h2 class="grp">Лаборатории</h2>'+row(s.labs)+'<h2 class="grp">Навыки</h2><ul class="sk">'+s.skills.map(function(k){var p=k.split(' — ');return '<li><b>'+esc(p[0])+'</b>'+(p[1]?' — '+esc(p[1]):'')+'</li>'}).join('')+'</ul>'}
 function itemHtml(it,i){
  var wid=it.id||IMG2ID[it.img];
  if(it.life){
@@ -262,12 +274,13 @@ function setupLife(){
 function flipHtml(f){return '<div class="flipbox" data-flip data-n="'+f.n+'" data-cur="1" data-pre="'+f.pre+'"><img class="flip-img" src="'+f.pre+'01.jpg" alt="" loading="lazy"><button class="flip-prev" data-fnav="-1">←</button><button class="flip-next" data-fnav="1">→</button><span class="flip-count">1 / '+f.n+'</span></div><p style="margin:8px 0 0;font-size:13px;color:var(--dim)">'+esc(f.t)+'</p>'}
 function sec(i){
 var s=S[i],p=S[(i+1)%S.length],out="";
-out=row(s.rows)+(s.cv?cvp(s):"");(s.g||[]).forEach(function(g){var items=g.items.map(itemHtml).join("");
-out+=(g.t?'<h2 class="grp">'+esc(g.t)+'</h2>':'')+'<div class="grid">'+items+'</div>';});if(s.flip)out+=flipHtml(s.flip);
-app.innerHTML='<section class="sec"><a class="back" href="#home">Назад</a><h1 class="t lit">'+esc(s.t)+'</h1>'+s.n.split('\n').map(function(p){return '<p class="note">'+esc(p)+'</p>'}).join('')+(['stage','mixed','models'].indexOf(s.id)>=0?'<p class="note" style="margin-top:-8px;font-size:13px">нажмите на работу — откроется её страница →</p>':'')+out+'<div class="next"><span>Дальше</span><a href="#'+p.id+'">'+esc(p.t)+'</a></div></section>';
+out=row(s.rows)+(s.cv?cvp(s):"");if(LISTS[s.id]){LISTS[s.id].forEach(function(gr){var rows=gr[1].map(function(id){var w=W[id];var th=w.poster||w.g[0];return '<a class="wrow" href="#'+id+'"><span class="wthumb">'+(w.vid?'<i class="wplay"></i>':'')+(th?'<img src="'+th+'" alt="" loading="lazy">':'')+'</span><span class="wmeta"><b>'+esc(w.t)+'</b><small>'+esc(w.m)+'</small></span><span class="warr">→</span></a>'}).join("");out+=(gr[0]?'<h2 class="grp">'+esc(gr[0])+'</h2>':'')+'<div class="wlist">'+rows+'</div>'})}else{(s.g||[]).forEach(function(g){var items=g.items.map(itemHtml).join("");
+out+=(g.t?'<h2 class="grp">'+esc(g.t)+'</h2>':'')+'<div class="grid">'+items+'</div>';})}if(s.flip)out+=flipHtml(s.flip);
+app.innerHTML='<section class="sec"><a class="back" href="#home">Назад</a><h1 class="t lit">'+esc(s.t)+'</h1>'+s.n.split('\n').map(function(p){return '<p class="note">'+esc(p)+'</p>'}).join('')+out+'<div class="next"><span>Дальше</span><a href="#'+p.id+'">'+esc(p.t)+'</a></div></section>';
 }
-var IMG2ID={"povod-1.jpg":"povod","seagull-1.jpg":"seagull","gori-2.jpg":"gori","pn-2.jpg":"pn","novaya-2.jpg":"novaya","moskva-1.jpg":"moskva","veter-1.jpg":"veter","unprocessed-1.jpg":"unprocessed","life-1.jpg":"life","g1-drawing.png":"g1","ammonite-night.jpg":"ammonite","tochka-3.jpg":"tochka","forest-stairs.jpg":"forest","gulliver-poster.jpg":"gulliver","ramt.jpg":"ramt","norma.jpg":"norma","pole30-1.jpg":"pole30"};
-var WORKLIST=["povod","seagull","gori","pn","novaya","moskva","cherry","veter","tochka","forest","unprocessed","life","g1","ammonite","pole30","gulliver","ramt","norma"];
+var IMG2ID={"povod-1.jpg":"povod","seagull-1.jpg":"seagull","gori-2.jpg":"gori","pn-2.jpg":"pn","novaya-2.jpg":"novaya","moskva-1.jpg":"moskva","veter-1.jpg":"veter","unprocessed-1.jpg":"unprocessed","life-1.jpg":"life","g1-drawing.png":"g1","ammonite-night.jpg":"ammonite","tochka-3.jpg":"tochka","forest-stairs.jpg":"forest","gulliver-poster.jpg":"gulliver","pole30-1.jpg":"pole30"};
+var WORKLIST=["povod","seagull","gori","pn","novaya","moskva","cherry","veter","tochka","forest","unprocessed","life","g1","ammonite","pole30","gulliver"];
+var LISTS={stage:[["Художник-технолог сцены",["povod","seagull","gori","pn","novaya","moskva","cherry"]],["Художник по свету",["veter"]],["«Точка притяжения» · digital opera",["tochka"]],["спектакль-прогулка",["forest"]]],mixed:[["",["unprocessed","life","g1","ammonite","pole30","gulliver"]]]};
 var W={
 povod:{sec:"stage",t:"повод остаться",m:"2026 · entracte · спектакль в репертуаре",g:["povod-1.jpg","povod-2.jpg","povod-3.jpg"],tx:"В работу входили чертежи общего вида декорации для разных площадок, рабочие чертежи для постановочных цехов, решения по разборке и транспортировке, определение габаритов, конструктивные чертежи, решения по перестановкам сценических фурок и по технологии бутафорской отделки.",fc:[["площадки","Театр Эстрады · Новая сцена Театра на Таганке · Театр им. Вахтангова · Театр им. Маяковского"],["режиссёр","Игорь Теплов"],["художник","Михаил Гербер"],["свет","Дмитрий Викулов"],["анимация","Михаил Теребиленко"],["роль","художник-технолог сцены"],["программы","SolidWorks, AutoCAD"]],ln:[["entracte.moscow/povod","https://entracte.moscow/povod"]]},
 seagull:{sec:"stage",t:"чайка",m:"2026 · entracte · спектакль в репертуаре",g:["seagull-1.jpg","seagull-2.jpg","seagull-3.jpg"],tx:"В работу входили рабочие чертежи элементов, расчёты отдельных конструкций, схемы перемены декораций и вся документация, необходимая для проведения спектакля.\nСреди изготовленных элементов — кадрирующийся портал-рамка, рассчитанный на сцены разных размеров. Также — проектирование разборных элементов декорации.",fc:[["площадки","Новая сцена Театра на Таганке · Театр Эстрады · Театр им. Вахтангова"],["режиссёр","Владислав Наставшев"],["художник","Валерия Барсукова"],["свет","Руслан Майоров"],["материалы","стальной профиль (труба и уголок), сосновый брус, фанера, зеркальный полистирол, крепёж, поворотные колёса"],["роль","художник-технолог сцены: документация, расчёты, изготовление, логистика"],["программы","SolidWorks, AutoCAD"]],ln:[["entracte.moscow/seagull","https://entracte.moscow/seagull"]]},
@@ -284,37 +297,39 @@ life:{sec:"mixed",t:"life studio",m:"генеративный инструмен
 g1:{sec:"mixed",t:"голова unitree g1",m:"2026 · LYM Robots · преддипломная практика",g:["g1-drawing.png","g1-1.jpg","g1-3.jpg"],tx:"Голова спроектирована как коммерческое решение для трансляции контента: внутри предусмотрено крепление для планшета, которое превращает робота в интерактивную медиаплатформу для промо-мероприятий и обслуживания клиентов.\nКрышки корпуса фиксируются на магнитах, чтобы быстро добраться до электроники.",fc:[["роль","3D-моделирование, печать"],["материалы","PLA, FDM-печать"],["программы","SolidWorks"]]},
 ammonite:{sec:"mixed",t:"ammonite",m:"учебная концепция кинетической инсталляции для фестиваля в пустыне · 2026",g:["ammonite-night.jpg","ammonite-day.jpg","ammonite-grove.jpg"],tx:"Объект, который не может двигаться сам. Оболочка-волна из тысяч зеркальных пластин на горизонтальных прутках: днём их раскачивает ветер, и по поверхности бежит рябь. Ночью следящие прожекторы находят каждого посетителя, и волна оживает от присутствия людей.\nРаботает автономно: солнечные панели и аккумуляторы, без воды и жёсткого крепежа, монтаж за неделю.",fc:[["габарит","до 7 м в высоту, оболочка ~14 × 8 м"],["пластины","~6 000 шт., 10 × 10 см, шлифованная нержавейка 0,5 мм"],["свет","10 следящих приборов IP65, трекинг посетителей"],["питание","3 кВт: солнечные панели и аккумуляторы"],["статус","учебная концепция"],["курс","Kafedra, Multimedia Art Foundation — грант Dreamlaser"]]},
 pole30:{sec:"mixed",t:"pole30",m:"победитель конкурса digital-step.art · показ в сколково · декабрь 2026",g:["pole30-1.jpg","pole30-2.jpg"],tx:"световая инсталляция о городе как игре. на цилиндрическом экране — простая графика из точек и штрихов: волны, следы, траектории, словно минимальная карта, на которой город записывает каждый шаг.\nгород можно прочитать как последовательность ходов, где данные о совершённом действии влияют на то, что произойдёт дальше. где проходит граница между самостоятельным выбором человека, правилами городской среды и цифровыми подсказками? и всегда ли цифровой след идёт за человеком — или однажды человек начинает следовать за своим следом?"},
-gulliver:{sec:"models",t:"сон гулливера",m:"кинетический макет · диплом Школы-студии МХАТ · 2026 · сейчас — на выставке ВЫПУСК26, арт-паркинг «Зарядье»",vid:"gulliver.mp4",poster:"gulliver-poster.jpg",g:["gulliver-1.jpg","gulliver-2.jpg"],tx:"Интерактивный макет к механической опере по постановке Роланда Ольбетера (2016).\nМакет разыгрывает короткое представление с движущимися марионетками, показывая смену сцен и механику управления. Полный цикл от модели до сборки: куклы и детали системы управления напечатаны на 3D-принтере, свет — светодиоды и диммируемая лента. Полная презентация вкр — 56 слайдов от эскизов до рабочих чертежей — листается внизу раздела «макеты».",fc:[["роль","полный цикл разработки и изготовления"],["материалы","дерево, фанера, чёрный гипсоклеевой грунт, линейные ролики, PETG, леска, свинцовая дробь, проволока, АКП, светодиоды и диммируемая лента"],["программы","SolidWorks, SketchUp, AutoCAD, Blender, Meshy AI"],["консультанты","Виктор Платонов, Маргарита Аблаева"],["выставки","ВЫПУСК26, арт-паркинг «Зарядье» (сейчас) · «Механика сценического пространства», фойе РАМТ, 29.06–29.08.2026"]],ln:[["видео работы макета — яндекс.диск","https://disk.yandex.ru/d/90DnP2z2UJxiCg"],["анонс","https://t.me/Moscow_Art_Theatre_Studio/6511"]]},
+gulliver:{sec:"mixed",t:"сон гулливера",flip:{n:56,pre:"gul-",t:"презентация вкр · от эскизов роланда ольбетера до рабочих чертежей, сметы и гастрольной документации · листайте"},m:"кинетический макет · диплом Школы-студии МХАТ · 2026 · сейчас — на выставке ВЫПУСК26, арт-паркинг «Зарядье»",vid:"gulliver.mp4",poster:"gulliver-poster.jpg",g:["gulliver-1.jpg","gulliver-2.jpg"],tx:"Интерактивный макет к механической опере по постановке Роланда Ольбетера (2016).\nМакет разыгрывает короткое представление с движущимися марионетками, показывая смену сцен и механику управления. Полный цикл от модели до сборки: куклы и детали системы управления напечатаны на 3D-принтере, свет — светодиоды и диммируемая лента. Полная презентация вкр — 56 слайдов от эскизов до рабочих чертежей — листается ниже на этой странице.",fc:[["роль","полный цикл разработки и изготовления"],["материалы","дерево, фанера, чёрный гипсоклеевой грунт, линейные ролики, PETG, леска, свинцовая дробь, проволока, АКП, светодиоды и диммируемая лента"],["программы","SolidWorks, SketchUp, AutoCAD, Blender, Meshy AI"],["консультанты","Виктор Платонов, Маргарита Аблаева"],["выставки","ВЫПУСК26, арт-паркинг «Зарядье» (сейчас) · «Механика сценического пространства», фойе РАМТ, 29.06–29.08.2026"]],ln:[["видео работы макета — яндекс.диск","https://disk.yandex.ru/d/90DnP2z2UJxiCg"],["анонс","https://t.me/Moscow_Art_Theatre_Studio/6511"]]},
 ramt:{sec:"models",t:"зал РАМТ 1:50",m:"2025 · постоянная экспозиция в кассе РАМТ",g:["ramt.jpg"],tx:"Функциональный макет зрительного зала Российского академического молодёжного театра в масштабе 1:50. По нему зрители выбирают место перед покупкой билета.\nОсобая задача — изящные и реалистичные люстра и настенные бра с диммируемой светодиодной подсветкой.",fc:[["материалы","фанера, краска, цветная бумага, 3D-печать"],["технологии","пайка каркаса люстры, пайка светодиодной подсветки люстры и бра, диммируемое освещение"],["программы","SketchUp, AutoCAD"],["роль","разработка и изготовление"]],ln:[["анонс","https://t.me/ramteatr/12038"]]},
 norma:{sec:"models",t:"норма",m:"макет к опере · курсовой проект, Школа-студия МХАТ · по спектаклю МАМТ, художник-постановщик Мария Трегубова · 2025",g:["norma.jpg"],tx:"Задача — найти пространственное решение и построить художественный макет по уже поставленному спектаклю. Каркас горы — картон, обтянутый термопластиком Worbla, отделка — бумага тишью.",fc:[["материалы","картон, Worbla, бумага тишью, макетные деревья, вата, LED, 3D-печать"],["программы","SketchUp, AutoCAD"],["роль","разработка и изготовление"]],ln:[["анонс","https://t.me/postfact_mxat/1014"]]}
 };
 var DLIST=["vypusk26","mechanics","ramt-model","kurs2024","factory2022","bdt-mipt","vedogon"];
 var D={
-vypusk26:{sec:"exhibitions",t:"ВЫПУСК26 — «Сон Гулливера»",m:"арт-паркинг «Зарядье», Москва · 2026 · сейчас на выставке",tx:"Кинетический макет к механической опере «Сон Гулливера» показывается в арт-парке: механизмы дышат, голова Гулливера поднимается из люльки. Макет разыгрывает короткое представление с движущимися марионетками.",fc:[["статус","на выставке"],["место","арт-паркинг «Зарядье», Москва"]],ln:[["анонс в телеграме","https://t.me/Moscow_Art_Theatre_Studio/6511"]]},
+vypusk26:{sec:"exhibitions",t:"ВЫПУСК26 — «Сон Гулливера»",m:"арт-паркинг «Зарядье», Москва · 2026 · сейчас на выставке",tx:"Кинетический макет к механической опере «Сон Гулливера» показывается в арт-парке: макет разыгрывает короткое представление с движущимися марионетками.",fc:[["статус","на выставке"],["место","арт-паркинг «Зарядье», Москва"]],ln:[["анонс в телеграме","https://t.me/Moscow_Art_Theatre_Studio/6511"]]},
 mechanics:{sec:"exhibitions",t:"Механика сценического пространства",m:"фойе РАМТ, Москва · 29 июня — 29 августа 2026",tx:"Выставка курсовых и дипломных макетов театральных вузов Москвы в фойе Российского академического молодёжного театра.",fc:[["роль","технический директор выставки"],["участие","макет «Сон Гулливера», зал РАМТ 1:50"],["место","фойе РАМТ, Москва"],["срок","29 июня — 29 августа 2026"]]},
 "ramt-model":{sec:"exhibitions",t:"Макет зрительного зала РАМТ 1:50",m:"касса РАМТ, Москва · 2025 · постоянная экспозиция",tx:"Функциональный макет зрительного зала в масштабе 1:50 установлен в кассе РАМТ. По нему зрители выбирают место перед покупкой билета.",fc:[["материалы","фанера, краска, цветная бумага, 3D-печать"],["технологии","пайка, диммируемое освещение"],["программы","SketchUp, AutoCAD"]],ln:[["анонс в телеграме","https://t.me/ramteatr/12038"]]},
 kurs2024:{sec:"exhibitions",t:"Выставка курсовых макетов — «Дневник Сатаны»",m:"«Хорошкола», Москва · 2024",tx:"Макет к спектаклю «Дневник Сатаны» — курсовая работа по классу Михаила Гербера.",fc:[["курс","2 курс, Школа-студия МХАТ"],["предмет","макетирование"],["руководитель","Михаил Гербер"]]},
 factory2022:{sec:"exhibitions",t:"Забыть — значит быть — «Синдром потери кота»",m:"ЦТИ «Фабрика», Москва · 2022",tx:"Инсталляция на фестивале «Забыть — значит быть». Многослойная световая композиция из восемнадцати полотен с эффектом бесконечного ухода вглубь.",fc:[["роль","художник по свету"],["площадка","ЦТИ «Фабрика», Москва"]]},
-"bdt-mipt":{sec:"labs",t:"театр. искусство. наука",m:"резидент · БДТ × МФТИ · 2026 · финалист кейс-чемпионата",tx:"Резиденция Большого драматического театра и МФТИ: четыре недели работы над спектаклем-прогулкой по лесу, где деревья щёлкают в ультразвуке, а маршрут выбирают биоакустика и оптические артефакты.",fc:[["роль","художник-постановщик «Глаз/с леса»"],["команда","биологи, физик, режиссёр, художник-постановщик"],["площадка","лес Комарово"]],ln:[["подробнее о проекте","https://elisaserebro-byte.github.io/Forest-eye/"],["кейс-чемпионат","https://phystech-union.org/kejs-chempionat-teatr-iskusstvo-nauka/"]]},
-vedogon:{sec:"labs",t:"театр + наука",m:"ведогонь-театр, Зеленоград · показ — февраль 2027 · в разработке",tx:"Лаборатория сценографии и науки на базе Ведогонь-театра в Зеленограде. Спектакль о физике, биологии и ответственности исследователя.",fc:[["роль","художник-сценограф"],["место","ведогонь-театр, Зеленоград"],["статус","показ — февраль 2027"]]}
+"bdt-mipt":{sec:"cv",t:"театр. искусство. наука",m:"резидент · БДТ × МФТИ · 2026 · финалист кейс-чемпионата",tx:"Резиденция Большого драматического театра и МФТИ: четыре недели работы над спектаклем-прогулкой по лесу, где деревья щёлкают в ультразвуке, а маршрут выбирают биоакустика и оптические артефакты.",fc:[["роль","художник-постановщик «Глаз/с леса»"],["команда","биологи, физик, режиссёр, художник-постановщик"],["площадка","лес Комарово"]],ln:[["подробнее о проекте","https://elisaserebro-byte.github.io/Forest-eye/"],["кейс-чемпионат","https://phystech-union.org/kejs-chempionat-teatr-iskusstvo-nauka/"]]},
+vedogon:{sec:"cv",t:"театр + наука",m:"ведогонь-театр, Зеленоград · показ — февраль 2027 · в разработке",tx:"Лаборатория сценографии и науки на базе Ведогонь-театра в Зеленограде. Спектакль о физике, биологии и ответственности исследователя.",fc:[["роль","художник-сценограф"],["место","ведогонь-театр, Зеленоград"],["статус","показ — февраль 2027"]]}
 };
+var LIFECARD='<div class="item w life" style="margin:0 0 24px"><div class="ph lit"><canvas id="life-cv"></canvas><div class="life-ui"><button data-l="play">▶</button><button data-l="step">+1</button><button data-l="rand">случайно</button><button data-l="clear">очистить</button><button data-l="snd">звук: вкл</button></div></div><p>life studio · игра «жизнь» в браузере · рисуйте клетки и запускайте эволюцию — рождения звучат</p></div>';
 function workp(id,w){
  var s0=S.find(function(s){return s.id===w.sec});
  var out='<a class="back" href="#'+w.sec+'">← назад · '+esc(s0.t.toLowerCase())+'</a><h1 class="t lit">'+esc(w.t)+'</h1><p class="note">'+esc(w.m)+'</p>';
  if(w.tx)out+=w.tx.split('\n').map(function(p){return '<p class="note" style="margin:0 0 14px">'+esc(p)+'</p>'}).join('');
+ if(id==="life")out+=LIFECARD;
  if(w.vid)out+='<div class="item w vid" style="margin:0 0 24px" data-vid><div class="ph lit"><video src="'+w.vid+'" poster="'+w.poster+'" preload="metadata" playsinline></video><span class="play" aria-hidden="true"><span><i></i></span></span></div><p>'+esc(w.t)+' · видео</p></div>';
  var g=(w.g||[]).map(function(im,i){return '<figure class="item'+(i==0&&w.g.length>1?' w':'')+'" style="margin:0"><div class="ph lit"><img src="'+im+'" alt="" loading="lazy"></div></figure>'}).join('');
  if(g)out+='<div class="grid">'+g+'</div>';
  if(!w.g.length&&!w.vid)out+='<p class="note">работа в разработке — страница наполнится, как только спектакль поставят.</p>';
  if(w.fc)out+='<dl class="wfacts">'+w.fc.map(function(f){return '<div><dt>'+esc(f[0])+'</dt><dd>'+esc(f[1])+'</dd></div>'}).join('')+'</dl>';
  if(w.ln)out+='<div class="wlinks">'+w.ln.map(function(l){return '<a href="'+l[1]+'" target="_blank" rel="noopener">'+esc(l[0])+' ↗</a>'}).join('')+'</div>';
- var nav=W[id]?WORKLIST:DLIST,k=nav.indexOf(id),nid=nav[(k+1)%nav.length];
+ var nav=W[id]?WORKLIST:DLIST,k=nav.indexOf(id),nid=nav[(k+1)%nav.length];if(w.flip)out+=flipHtml(w.flip);
  out+='<div class="next"><span>следующая работа</span><a href="#'+nid+'">'+esc(W[nid].t)+'</a></div>';
  app.innerHTML='<section class="sec">'+out+'</section>';
 }
 function route(){
 var h=location.hash.slice(1);
-if(W[h]||D[h]){var ww=W[h]||D[h];var s0=S.find(function(s){return s.id===ww.sec});workp(h,ww);acc(s0?s0.a:"#8b52ff");stopLife();window.scrollTo(0,0);return}
+if(W[h]||D[h]){var ww=W[h]||D[h];var s0=S.find(function(s){return s.id===ww.sec});workp(h,ww);acc(s0?s0.a:"#8b52ff");if(h==="life")setupLife();else stopLife();window.scrollTo(0,0);return}
 var i=S.findIndex(function(s){return s.id===h});
 if(i<0){home();acc("#8b52ff")}else{sec(i);acc(S[i].a)}
 if(i>=0&&S[i].id==="mixed")setupLife();else stopLife();
