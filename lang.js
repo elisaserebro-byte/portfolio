@@ -99,7 +99,7 @@ function apply(){document.documentElement.lang=lang;btn.textContent=lang==="en"?
  else{restore();document.title="Елизавета Серебрякова — сценограф, медиахудожник, художник-технолог сцены"}}
 var st=document.createElement("style");st.textContent=".lang{font:500 12px/1 var(--sans);color:var(--dim);border:1px solid var(--line);border-radius:99px;padding:7px 13px;align-self:flex-start}.lang:hover{border-color:var(--acc);color:var(--acc)}";document.head.appendChild(st);
 btn=document.createElement("button");btn.className="lang";btn.type="button";
-btn.onclick=function(){lang=lang==="en"?"ru":"en";try{localStorage.setItem("lang",lang)}catch(e){}apply()};
+btn.onclick=function(){lang=lang==="en"?"ru":"en";try{localStorage.setItem("lang",lang)}catch(e){}location.reload()};
 var top=document.querySelector(".top");top.insertBefore(btn,top.lastElementChild);
 mo.observe(document.body,{childList:true,subtree:true});
 apply();
