@@ -20,10 +20,10 @@ a,button{color:inherit;font:inherit;text-decoration:none;background:none;border:
 :focus-visible{outline:2px solid var(--fg);outline-offset:4px}
 .top{display:flex;justify-content:space-between;gap:16px;padding:22px 24px;font-size:14px}
 .top .roles{font:400 14px/1.4 var(--sans);text-align:right;color:var(--dim)}
-.langs{position:absolute;top:22px;right:24px;display:flex;gap:6px}
+.right{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.langs{display:flex;gap:6px}
 .langs button{font:600 11px/1 var(--sans);letter-spacing:.1em;color:var(--dim);border:1px solid var(--line);border-radius:99px;padding:6px 11px;cursor:pointer;background:none}
 .langs button.on{color:var(--acc);border-color:var(--acc)}
-@media (min-width:860px){.langs{right:40px}}
 /* home */
 .home{min-height:calc(100svh - 80px);display:flex;flex-direction:column;justify-content:flex-end;padding:0 24px 24px}
 .menu{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
@@ -140,7 +140,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;mi
 <div class="gel" aria-hidden="true"></div>
 <header class="top">
 <a href="#home">Елизавета Серебрякова</a>
-<div class="roles" id="hdr-roles">сценограф<br>медиахудожник<br>художник-технолог сцены</div><div class="langs"><button data-lang="ru" class="on">RU</button><button data-lang="en">EN</button></div>
+<div class="right"><div class="roles" id="hdr-roles">сценограф<br>медиахудожник<br>художник-технолог сцены</div><div class="langs"><button data-lang="ru" class="on">RU</button><button data-lang="en">EN</button></div></div>
 </header>
 <main id="app"></main>
 <footer class="contact">
@@ -298,8 +298,8 @@ app.addEventListener("mouseover",pick);app.addEventListener("focusin",pick);
 app.addEventListener("click",function(e){var d=e.target.closest&&e.target.closest("[data-vid]");if(d){var v=d.querySelector("video"),p=d.querySelector(".play");if(v){if(v.paused){p.style.opacity=0;v.setAttribute("controls","");v.play()}else{v.pause()}return}}var f=e.target.closest&&e.target.closest("[data-fnav]"),box=e.target.closest&&e.target.closest("[data-flip]");if(f&&box)flipGo(box,+f.dataset.fnav);else if(box&&e.target.classList&&e.target.classList.contains("flip-img"))flipGo(box,1)});
 function flipGo(box,d){var n=+box.dataset.n,cur=+box.dataset.cur||1,nxt=(cur-1+d+n)%n+1;box.dataset.cur=nxt;box.querySelector("img").src=box.dataset.pre+("0"+nxt).slice(-2)+".jpg";box.querySelector(".flip-count").textContent=nxt+" / "+n;var pi=new Image();pi.src=box.dataset.pre+("0"+(nxt%n+1)).slice(-2)+".jpg"}
 document.querySelectorAll("[data-lang]").forEach(function(b){b.onclick=function(){LANG=this.dataset.lang;try{localStorage.setItem("lang",LANG)}catch(e){}document.querySelectorAll("[data-lang]").forEach(function(x){x.classList.toggle("on",x===b)});route()}});
-function chrome(){var r=document.getElementById("hdr-roles"),c=document.getElementById("hdr-city");if(r)r.innerHTML=LANG==="en"?"scenographer<br>media artist<br>stage technologist":"сценограф<br>медиахудожник<br>художник-технолог сцены";if(c)c.textContent=LANG==="en"?"Moscow — Saint Petersburg":"Москва — Санкт-Петербург"}
-window.addEventListener("hashchange",route);chrome();route();
+function updLang(){var r=document.getElementById("hdr-roles"),c=document.getElementById("hdr-city");if(r)r.innerHTML=LANG==="en"?"scenographer<br>media artist<br>stage technologist":"сценограф<br>медиахудожник<br>художник-технолог сцены";if(c)c.textContent=LANG==="en"?"Moscow — Saint Petersburg":"Москва — Санкт-Петербург"}
+window.addEventListener("hashchange",route);updLang();route();
 var L={x:innerWidth*.6,y:innerHeight*.5,tx:innerWidth*.6,ty:innerHeight*.5},auto=matchMedia("(hover:none)").matches,reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
 addEventListener("pointermove",function(e){auto=false;L.tx=e.clientX;L.ty=e.clientY});
 var gel=document.querySelector(".gel"),G={x:innerWidth*.6,y:innerHeight*.4};
