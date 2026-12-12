@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Елизавета Серебрякова — сценограф, медиахудожник, художник-технолог сцены</title>
+<meta name="description" content="Елизавета Серебрякова — сценограф, медиахудожник и художник-технолог сцены. Портфолио: постановки, макеты, инсталляции, выставки, лаборатории.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--fg:#e8e8e4;--dim:#6d6d6a;--line:rgba(232,232,228,.2);--sans:"Onest","Helvetica Neue",Arial,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--fg:#e8e8e4}}
+:root[data-theme="dark"]{--bg:#000;--fg:#e8e8e4}
+*,*::before,*::after{box-sizing:inherit}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 15px/1.5 var(--sans);-webkit-font-smoothing:antialiased;min-height:100svh}
+a,button{color:inherit;font:inherit;text-decoration:none;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--fg);outline-offset:4px}
+.top{display:flex;justify-content:space-between;gap:16px;padding:22px 24px;font-size:14px}
+.top .roles{font:400 14px/1.4 var(--sans);text-align:right;color:var(--dim)}
+/* home */
+.home{min-height:calc(100svh - 80px);display:flex;flex-direction:column;justify-content:flex-end;padding:0 24px 24px}
+.menu{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.menu li{border-bottom:1px solid var(--line)}
+.menu a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0;font:500 clamp(34px,8.5vw,120px)/1.02 var(--sans);letter-spacing:-.04em;transition:opacity .25s,padding .25s}
+.menu small{font:400 14px/1 var(--sans);letter-spacing:0;color:var(--dim);white-space:nowrap}
+.menu:hover a,.menu:focus-within a{opacity:.25}
+.menu a:hover,.menu a:focus-visible{opacity:1;padding-left:14px}
+/* section */
+.sec{padding:0 24px 80px}
+.back{display:inline-block;margin:6px 0 40px;color:var(--dim);font-size:14px}
+.back:hover{color:var(--fg)}
+.sec h1{margin:0;font:500 clamp(48px,11vw,170px)/.95 var(--sans);letter-spacing:-.045em}
+.grp{margin:64px 0 20px;padding-top:16px;border-top:1px solid var(--line);font:500 clamp(24px,3vw,36px)/1.1 var(--sans);letter-spacing:-.02em}
+.sec .note+.grid{margin-bottom:0}
+.sec .note{max-width:48ch;margin:20px 0 48px;color:var(--dim)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px 16px}
+.item .ph{aspect-ratio:4/5;background:#111;border:1px solid var(--line)}
+.item.w{grid-column:1/-1}
+.item.w .ph{aspect-ratio:16/8}
+.item p{margin:8px 0 0;font-size:13px;color:var(--dim)}
+.next{display:flex;justify-content:space-between;margin-top:64px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--dim)}
+.next a:hover{color:var(--fg)}
+.contact{padding:0 24px 28px;font-size:14px;color:var(--dim);display:flex;gap:20px;flex-wrap:wrap}
+.contact a:hover{color:var(--fg)}
+.t{background:radial-gradient(circle 300px at var(--mx,60%) var(--my,50%),#fff 0,#d8d8d4 30%,#4b4b47 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.menu:hover a,.menu:focus-within a{opacity:1}
+.menu a:hover small,.menu a:focus-visible small{color:var(--fg)}
+.rows .row{display:grid;grid-template-columns:7.5em 1fr;gap:4px 16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.rows b{font-weight:500;font-size:clamp(18px,2.2vw,26px);letter-spacing:-.02em}
+.rows span{color:var(--dim)}
+.rows .row>span:not(:first-child){grid-column:2}
+.rd{color:var(--dim);font-size:13px;line-height:1.5}
+.wco{display:block}.wco b{display:block;font-size:19px;font-weight:500;letter-spacing:-.01em}.wco small{display:block;color:var(--dim);font-size:13px;margin:3px 0 4px}
+.sk{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.sk li{border:1px solid var(--line);border-radius:99px;padding:8px 18px;font-size:16px}
+.item .ph{background:radial-gradient(circle 220px at var(--mx,50%) var(--my,50%),#34342f 0,#0e0e0e 100%)}
+.grid{align-items:start}
+.item .ph img{position:static;width:100%;height:auto;object-fit:contain;display:block;background:#0c0a0e}
+.item .ph:has(img){aspect-ratio:auto}
+.item.w .ph:has(img){aspect-ratio:auto;height:auto}
+.wlist{margin:0 0 8px}
+.wrow{display:grid;grid-template-columns:110px 1fr auto;gap:16px;align-items:center;padding:12px 2px;border-bottom:1px solid var(--line)}
+.wthumb{position:relative;width:110px;aspect-ratio:4/3;background:#111;border:1px solid var(--line);overflow:hidden}
+.wthumb img{width:100%;height:100%;object-fit:cover;display:block}
+.wplay{position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:rgba(0,0,0,.55);border:1px solid rgba(232,232,228,.4)}
+.wplay:after{content:"";position:absolute;left:11px;top:8px;border-left:9px solid #e8e8e4;border-top:6px solid transparent;border-bottom:6px solid transparent}
+.wmeta b{font-size:17px;font-weight:500;letter-spacing:-.01em}
+.wmeta small{display:block;color:var(--dim);font-size:13px;margin-top:3px;line-height:1.45}
+.warr{color:var(--dim);font-size:18px}
+.wrow:hover .wmeta b{color:var(--acc)}
+.wrow:hover .warr{color:var(--acc)}
+@media (max-width:640px){.wrow{grid-template-columns:84px 1fr auto}.wthumb{width:84px}.wmeta b{font-size:15px}}
+.ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#000}
+.item .ph{position:relative;overflow:hidden}
+.ph .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:opacity .35s}
+.ph .play span{width:76px;height:76px;border-radius:50%;border:1px solid rgba(232,232,228,.4);background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center}
+.ph .play i{display:block;width:0;height:0;border-left:20px solid currentColor;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:6px}
+.item.vid:hover .play span{border-color:var(--acc);color:var(--acc)}
+.item.vid p{color:var(--fg)}
+a.item:hover p{color:var(--acc)}
+.flipbox{position:relative;margin:24px 0 0;border:1px solid var(--line);background:#0d0a10}
+.flipbox img{display:block;width:100%;cursor:pointer}
+.flip-prev,.flip-next{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(0,0,0,.55);color:var(--fg);font-size:18px;cursor:pointer;backdrop-filter:blur(4px)}
+.flip-prev{left:12px}.flip-next{right:12px}
+.flip-prev:hover,.flip-next:hover{border-color:var(--acc);color:var(--acc)}
+.flip-count{position:absolute;right:12px;bottom:10px;font-size:12px;color:var(--fg);background:rgba(0,0,0,.55);padding:4px 10px;border-radius:99px}
+.wfacts{margin:28px 0 0;border-top:1px solid var(--line);max-width:660px}
+.wfacts div{display:grid;grid-template-columns:11em 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.wfacts dt{color:var(--dim);font-size:13px}
+.wfacts dd{margin:0;font-size:14px}
+@media (max-width:640px){.wfacts div{grid-template-columns:1fr;gap:2px}}
+.wlinks{margin:20px 0 0}
+.wlinks a{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:8px 16px;font-size:13px;margin:0 8px 8px 0}
+.wlinks a:hover{border-color:var(--acc);color:var(--acc)}
+.rows a.row:hover b{color:var(--acc)}
+.sec>.item.w .ph{aspect-ratio:16/9;height:auto}
+.item p a{color:var(--dim)}
+.item p a:hover{color:var(--acc)}
+.sk{list-style:none;margin:0;padding:0;max-width:680px;display:block}
+.sk li{border:0;border-radius:0;border-bottom:1px solid var(--line);padding:10px 0;font-size:15px}
+.sk b{font-weight:500}
+.life .ph{cursor:crosshair}
+#life-cv{display:block;width:100%;height:100%;touch-action:none}
+.life-ui{position:absolute;left:12px;bottom:12px;display:flex;gap:8px;z-index:2;flex-wrap:wrap}
+.life-ui button{font:500 12px/1 var(--sans);color:var(--fg);background:rgba(10,12,16,.6);border:1px solid var(--line);border-radius:99px;padding:7px 13px;backdrop-filter:blur(4px);cursor:pointer}
+.life-ui button:hover{border-color:var(--acc);color:var(--acc)}
+#app>*{animation:cue .9s ease-out}
+@keyframes cue{from{opacity:0;filter:brightness(0)}to{opacity:1;filter:none}}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:screen;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
+@media (prefers-reduced-motion:reduce){.t{background:none;color:var(--fg);-webkit-text-fill-color:currentColor}#app>*{animation:none}}
+@property --acc{syntax:"<color>";inherits:true;initial-value:#8b52ff}
+:root{--acc:#8b52ff;transition:--acc .7s}
+.gel{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.14;mix-blend-mode:screen;background:radial-gradient(circle 650px at var(--gx,60%) var(--gy,40%),var(--acc) 0,transparent 70%)}
+.top,#app,.contact{position:relative;z-index:1}
+.t{background:radial-gradient(circle 300px at var(--mx,60%) var(--my,50%),#fff 0,#e8e8e4 30%,#4b4b47 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.item .ph{background:radial-gradient(circle 240px at var(--mx,50%) var(--my,50%),#2a2830 0,#0d0a10 100%);transition:border-color .3s}
+.item:hover .ph{border-color:var(--acc)}
+.grp,.next,.rows .row,.sk li{border-color:var(--acc)}
+.menu a:hover small,.menu a:focus-visible small,.back:hover,.next a:hover,.contact a:hover{color:var(--acc)}
+@media (prefers-reduced-motion:reduce){.t{background:none;color:var(--fg);-webkit-text-fill-color:currentColor}.gel{display:none}}
+.fig{position:relative;flex:1 1 auto;min-height:260px;margin-bottom:20px;-webkit-mask-image:radial-gradient(circle 420px at var(--mx,70%) var(--my,40%),#000 0,rgba(0,0,0,.5) 100%);mask-image:radial-gradient(circle 420px at var(--mx,70%) var(--my,40%),#000 0,rgba(0,0,0,.5) 100%)}
+.fig svg{position:absolute;right:0;bottom:0;width:100%;height:52%;display:block;fill:var(--fg)}
+.fig img{position:absolute;right:0;bottom:0;height:100%;width:auto;max-width:100%;object-fit:contain;object-position:right bottom;display:block;opacity:.85}
+@media (min-width:860px){.home{display:grid;grid-template-columns:1.25fr 1fr;align-items:end;gap:0 40px}.menu{grid-column:1;grid-row:1}.fig{grid-column:2;grid-row:1;height:calc(100svh - 110px);margin:0}.menu a{font-size:clamp(34px,4.6vw,76px)}}
+[hidden]{display:none!important}
+@media (min-width:860px){.top,.home,.sec,.contact{padding-left:40px;padding-right:40px}.grid{grid-template-columns:repeat(3,1fr)}.item.w{grid-column:span 2}.item.w .ph{aspect-ratio:auto;height:100%}}
+@media (prefers-reduced-motion:reduce){.menu a{transition:none}}
+.rows .row>span:first-child{grid-column:1}
+.rows .row>b{grid-column:2}
+</style>
+</head>
+<body>
+<div class="gel" aria-hidden="true"></div>
+<header class="top">
+<a href="#home">Елизавета Серебрякова</a>
+<div class="roles">сценограф<br>медиахудожник<br>художник-технолог сцены</div>
+</header>
+<main id="app"></main>
+<footer class="contact">
+<a href="mailto:elisa.serebro@gmail.com">elisa.serebro@gmail.com</a>
+<a href="https://t.me/otnimite" target="_blank" rel="noopener">Telegram — @otnimite</a>
+<span>Москва — Санкт-Петербург</span>
+</footer>
+<script>
+var S=[
+{id:"stage",a:"#b01e45",t:"Постановки",n:"Спектакли, над которыми я работала."},
+{id:"mixed",a:"#8b52ff",t:"Mixed media",n:"Робототехника, кинетика, иммерсивные и digital-проекты на стыке сцены и технологий."},
+{id:"cv",a:"#b01e45",t:"Опыт и навыки",cv:true,n:"Сценограф, медиахудожник и художник-технолог сцены.",exp:[
+ ["2026 — сейчас","Технологическая разработка декорационного оформления","Театрально-производственные мастерские «Сценографика»","Ведение проектной документации для театральных производств, координация постановочных цехов и технологическая разработка художественных решений для декораций."],
+ ["2025 — сейчас","Заместитель технического директора","Театральное агентство Entracte","Технологическая разработка декораций, планирование и координация производства, документация и коммуникация с постановочными цехами."],
+ ["2026","Преддипломная практика","LYM Robots","Разработка головы для гуманоидного робота Unitree G1. Программирование UR-роботов и работа с промышленными манипуляторами KUKA."],
+ ["2025–2026","Художник-технолог сцены","Театр на Малой Бронной","Чертежи, подготовка документации к производству."]
+],labs:[
+ ["2026","Театр. Искусство. Наука — резидент, художник-постановщик «Глаз/с леса»","БДТ × МФТИ · лес Комарово","bdt-mipt"],
+ ["2027","Театр + Наука — финалист лаборатории, художник-сценограф","ведогонь-театр, зеленоград · показ — февраль 2027","vedogon"]
+],edu:[
+ ["2026–2028","Магистратура · Art & Science","ИТМО, Санкт-Петербург"],
+ ["2022–2026","Бакалавриат · «Художник-технолог сцены»","Школа-студия МХАТ, Москва · GPA 4.9/5"],
+ ["2026","Multimedia Art Foundation","Kafedra, школа дизайна и мультимедиа · грант Dreamlaser"],
+ ["2026","Kafedra, школа дизайна и мультимедиа","интенсив «от идеи до концепции мультимедийной инсталляции»"]
+],skills:["Сценография, свет, Art & Science","Технологическая разработка — AutoCAD, SolidWorks","3D-визуализация — Blender, Cinema 4D, SketchUp","Макетирование и 3D-печать","Медиа — TouchDesigner, Max/MSP, Resolume","Работа с нейросетями"]},
+{id:"exhibitions",a:"#d0344f",t:"Выставки",n:"Где показывались макеты и инсталляции.",rows:[
+ ["сейчас","ВЫПУСК26 — «Сон Гулливера»","арт-паркинг «Зарядье», Москва","vypusk26"],
+ ["2026","Механика сценического пространства — технический директор выставки","фойе РАМТ, Москва","mechanics"],
+ ["постоянно","Макет зрительного зала РАМТ 1:50","касса РАМТ, Москва","ramt-model"],
+ ["2022","Забыть — значит быть — инсталляция «Синдром потери кота»","ЦТИ «Фабрика», Москва","factory2022"]
+]}
+];
+var app=document.getElementById("app");
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function cnt(s){if(s.cv)return"CV";if(s.rows)return s.rows.length;if(LISTS[s.id])return LISTS[s.id].reduce(function(a,g){return a+g[1].length},0);return s.g.reduce(function(a,x){return a+x.items.length},0)}
+function home(){
+app.innerHTML='<section class="home"><div class="fig lit"><img src="portrait-fig.png" alt=""></div><ul class="menu">'+S.map(function(s){return '<li><a href="#'+s.id+'" data-a="'+s.a+'"><span class="t lit">'+esc(s.t)+'</span><small>'+cnt(s)+'</small></a></li>'}).join("")+'</ul></section>';
+}
+function row(r){return r?'<div class="rows">'+r.map(function(x){var inner='<span>'+esc(x[0])+'</span><b>'+esc(x[1])+'</b><span>'+esc(x[2])+'</span>';return x[3]?'<a class="row" href="#'+x[3]+'">'+inner+'</a>':'<div class="row">'+inner+'</div>'}).join('')+'</div>':''}
+function rowExp(r){return '<div class="rows">'+r.map(function(x){return '<div class="row"><span>'+esc(x[0])+'</span><span class="wco"><b>'+esc(x[2])+'</b><small>'+esc(x[1])+'</small></span>'+(x[3]?'<span class="rd">'+esc(x[3])+'</span>':'')+'</div>'}).join('')+'</div>'}
+function cvp(s){return '<h2 class="grp">Образование</h2>'+rowExp(s.edu)+'<h2 class="grp">Опыт</h2>'+rowExp(s.exp)+'<h2 class="grp">Лаборатории</h2>'+row(s.labs)+'<h2 class="grp">Навыки</h2><ul class="sk">'+s.skills.map(function(k){var p=k.split(' — ');return '<li><b>'+esc(p[0])+'</b>'+(p[1]?' — '+esc(p[1]):'')+'</li>'}).join('')+'</ul>'}
+function itemHtml(it,i){
+ var wid=it.id||IMG2ID[it.img];
+ if(it.life){
+  return '<div class="item w life" style="margin:0"><div class="ph lit"><canvas id="life-cv"></canvas><div class="life-ui"><button data-l="play">\u25b6</button><button data-l="step">+1</button><button data-l="rand">\u0441\u043b\u0443\u0447\u0430\u0439\u043d\u043e</button><button data-l="clear">\u043e\u0447\u0438\u0441\u0442\u0438\u0442\u044c</button><button data-l="snd">\u0437\u0432\u0443\u043a: \u0432\u043a\u043b</button></div></div><p>'+esc(it.c)+'</p></div>';
+ }
+ if(it.vid){
+  var card='<div class="ph lit"><video src="'+it.src+'" poster="'+it.img+'" preload="metadata" playsinline></video><span class="play" aria-hidden="true"><span><i></i></span></span></div><p>'+esc(it.c)+' · <a href="#'+wid+'">подробнее →</a></p>';
+  return '<div class="item w vid" style="margin:0" data-vid>'+card+'</div>';
+ }
+ if(it.text){return '<figure class="item" style="margin:0;align-self:end"><p style="font-size:14px;line-height:1.6;color:var(--fg);margin:0">'+esc(it.text)+'</p></figure>'}
+ var ph=it.img?'<div class="ph lit"><img src="'+it.img+'" alt="'+esc(it.c)+'" loading="lazy"'+(it.fit?' style="object-fit:contain;background:#0d0a10"':'')+'></div>':'<div class="ph lit"></div>';
+ if(wid)return '<a class="item'+(i==0?' w':'')+'" style="margin:0" href="#'+wid+'">'+ph+'<p>'+esc(it.c)+' →</p></a>';
+ return '<figure class="item'+(i==0?' w':'')+'" style="margin:0">'+ph+'<p>'+esc(it.c)+'</p></figure>';
+}
+var LF={raf:0,run:false,snd:true,ac:null,g:null,cols:36,rows:18,s:null,brush:1,last:0,int:150};
+function stopLife(){LF.run=false;if(LF.raf)cancelAnimationFrame(LF.raf);LF.raf=0}
+function setupLife(){
+ stopLife();
+ var cv=document.getElementById("life-cv");if(!cv)return;
+ LF.s=new Uint8Array(LF.cols*LF.rows);
+ for(var k=0;k<LF.s.length;k++)LF.s[k]=Math.random()<.22?1:0;
+ var ctx=cv.getContext("2d"),cell=10,ox=0,oy=0,dpr=Math.min(2,window.devicePixelRatio||1);
+ function fit(){var r=cv.parentElement.getBoundingClientRect();cv.width=Math.max(50,Math.floor(r.width*dpr));cv.height=Math.max(50,Math.floor(r.height*dpr));cell=Math.floor(Math.min(cv.width/LF.cols,cv.height/LF.rows));ox=Math.floor((cv.width-cell*LF.cols)/2);oy=Math.floor((cv.height-cell*LF.rows)/2);draw()}
+ function draw(){ctx.fillStyle="#0e1216";ctx.fillRect(0,0,cv.width,cv.height);ctx.strokeStyle="rgba(232,232,228,.07)";ctx.lineWidth=1;ctx.beginPath();for(var i=0;i<=LF.cols;i++){ctx.moveTo(ox+i*cell+.5,oy);ctx.lineTo(ox+i*cell+.5,oy+LF.rows*cell)}for(var j=0;j<=LF.rows;j++){ctx.moveTo(ox,oy+j*cell+.5);ctx.lineTo(ox+LF.cols*cell,oy+j*cell+.5)}ctx.stroke();for(var j=0;j<LF.rows;j++)for(var i=0;i<LF.cols;i++)if(LF.s[j*LF.cols+i]){ctx.fillStyle="#9fe3c1";ctx.fillRect(ox+i*cell+1,oy+j*cell+1,cell-2,cell-2)}}
+ function step(){var S=LF.s,T=new Uint8Array(S.length),b=[];for(var j=0;j<LF.rows;j++)for(var i=0;i<LF.cols;i++){var n=0;for(var dj=-1;dj<2;dj++)for(var di=-1;di<2;di++){if(!di&&!dj)continue;var y=(j+dj+LF.rows)%LF.rows,x=(i+di+LF.cols)%LF.cols;n+=S[y*LF.cols+x]}var a=S[j*LF.cols+i],v=a?(n==2||n==3?1:0):(n==3?1:0);T[j*LF.cols+i]=v;if(v&&!a)b.push([i,j])}LF.s=T;draw();blip(b)}
+ function blip(b){if(!LF.snd||!LF.ac)return;var t=LF.ac.currentTime;b.slice(0,10).forEach(function(p,k){var o=LF.ac.createOscillator(),g=LF.ac.createGain(),pn=LF.ac.createStereoPanner?LF.ac.createStereoPanner():null;var sc=[0,3,5,7,10][(p[0]+2*p[1])%5],f=220*Math.pow(2,(sc+12*(p[1]>LF.rows/2?2:1))/12);o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(0,t+k*.02);g.gain.linearRampToValueAtTime(.12,t+k*.02+.012);g.gain.exponentialRampToValueAtTime(.0001,t+k*.02+.5);o.connect(g);if(pn){pn.pan.value=(p[0]/LF.cols)*1.6-.8;g.connect(pn);pn.connect(LF.g)}else g.connect(LF.g);o.start(t+k*.02);o.stop(t+k*.02+.6)})}
+ function ac(){if(!LF.ac){var A=window.AudioContext||window.webkitAudioContext;if(!A)return;LF.ac=new A();LF.g=LF.ac.createGain();LF.g.gain.value=.6;LF.g.connect(LF.ac.destination)}if(LF.ac.state=="suspended")LF.ac.resume()}
+ function loop(ts){if(!LF.run)return;if(ts-LF.last>=LF.int){LF.last=ts;step()}LF.raf=requestAnimationFrame(loop)}
+ function pos(e){var r=cv.getBoundingClientRect(),px=(e.clientX-r.left)*(cv.width/r.width),py=(e.clientY-r.top)*(cv.height/r.height);return[Math.floor((px-ox)/cell),Math.floor((py-oy)/cell)]}
+ function paint(e){var p=pos(e);if(p[0]<0||p[1]<0||p[0]>=LF.cols||p[1]>=LF.rows)return;LF.s[p[1]*LF.cols+p[0]]=LF.brush;draw()}
+ var ui=cv.parentElement.parentElement,drag=false;
+ ui.querySelector('[data-l="play"]').onclick=function(){ac();LF.run=!LF.run;this.textContent=LF.run?"\u23f8":"\u25b6";LF.last=performance.now();if(LF.run)LF.raf=requestAnimationFrame(loop)};
+ ui.querySelector('[data-l="step"]').onclick=function(){ac();step()};
+ ui.querySelector('[data-l="rand"]').onclick=function(){for(var i=0;i<LF.s.length;i++)LF.s[i]=Math.random()<.28?1:0;draw()};
+ ui.querySelector('[data-l="clear"]').onclick=function(){LF.s=new Uint8Array(LF.s.length);draw()};
+ ui.querySelector('[data-l="snd"]').onclick=function(){LF.snd=!LF.snd;this.textContent=LF.snd?"\u0437\u0432\u0443\u043a: \u0432\u043a\u043b":"\u0437\u0432\u0443\u043a: \u0432\u044b\u043a\u043b"};
+ cv.addEventListener("pointerdown",function(e){ac();drag=true;var p=pos(e);LF.brush=LF.s[p[1]*LF.cols+p[0]]?0:1;paint(e);e.preventDefault()});
+ cv.addEventListener("pointermove",function(e){if(drag)paint(e)});
+ window.addEventListener("pointerup",function(){drag=false});
+ fit();
+ var onR=function(){if(!cv.isConnected){window.removeEventListener("resize",onR);return}fit()};
+ window.addEventListener("resize",onR);
+}
+function flipHtml(f){return '<div class="flipbox" data-flip data-n="'+f.n+'" data-cur="1" data-pre="'+f.pre+'"><img class="flip-img" src="'+f.pre+'01.jpg" alt="" loading="lazy"><button class="flip-prev" data-fnav="-1">←</button><button class="flip-next" data-fnav="1">→</button><span class="flip-count">1 / '+f.n+'</span></div><p style="margin:8px 0 0;font-size:13px;color:var(--dim)">'+esc(f.t)+'</p>'}
+function sec(i){
+var s=S[i],p=S[(i+1)%S.length],out="";
+out=row(s.rows)+(s.cv?cvp(s):"");if(LISTS[s.id]){LISTS[s.id].forEach(function(gr){var rows=gr[1].map(function(id){var w=W[id];var th=w.poster||w.g[0];return '<a class="wrow" href="#'+id+'"><span class="wthumb">'+(w.vid?'<i class="wplay"></i>':'')+(th?'<img src="'+th+'" alt="" loading="lazy">':'')+'</span><span class="wmeta"><b>'+esc(w.t)+'</b><small>'+esc(w.m)+'</small></span><span class="warr">→</span></a>'}).join("");out+=(gr[0]?'<h2 class="grp">'+esc(gr[0])+'</h2>':'')+'<div class="wlist">'+rows+'</div>'})}else{(s.g||[]).forEach(function(g){var items=g.items.map(itemHtml).join("");
+out+=(g.t?'<h2 class="grp">'+esc(g.t)+'</h2>':'')+'<div class="grid">'+items+'</div>';})}if(s.flip)out+=flipHtml(s.flip);
+app.innerHTML='<section class="sec"><a class="back" href="#home">Назад</a><h1 class="t lit">'+esc(s.t)+'</h1>'+s.n.split('\n').map(function(p){return '<p class="note">'+esc(p)+'</p>'}).join('')+out+'<div class="next"><span>Дальше</span><a href="#'+p.id+'">'+esc(p.t)+'</a></div></section>';
+}
+var IMG2ID={"povod-1.jpg":"povod","seagull-1.jpg":"seagull","gori-2.jpg":"gori","pn-2.jpg":"pn","novaya-2.jpg":"novaya","moskva-1.jpg":"moskva","veter-1.jpg":"veter","unprocessed-1.jpg":"unprocessed","g1-drawing.png":"g1","tochka-3.jpg":"tochka","forest-stairs.jpg":"forest","gulliver-poster.jpg":"gulliver","pole30-1.jpg":"pole30"};
+var WORKLIST=["tochka","forest","veter","povod","seagull","gori","pn","novaya","moskva","cherry","gulliver","unprocessed","life","pole30","g1"];
+var LISTS={stage:[["Художник-сценограф",["tochka","forest"]],["Художник по свету",["veter"]],["Художник-технолог",["povod","seagull","gori","pn","novaya","moskva","cherry"]]],mixed:[["",["gulliver","unprocessed","life","pole30","g1"]]]};
+var W={
+povod:{sec:"stage",t:"повод остаться",m:"2026 · entracte · спектакль в репертуаре",g:["povod-1.jpg","povod-2.jpg","povod-3.jpg"],tx:"В работу входили чертежи общего вида декорации для разных площадок, рабочие чертежи для постановочных цехов, решения по разборке и транспортировке, определение габаритов, конструктивные чертежи, решения по перестановкам сценических фурок и по технологии бутафорской отделки.",fc:[["площадки","Театр Эстрады · Новая сцена Театра на Таганке · Театр им. Вахтангова · Театр им. Маяковского"],["режиссёр","Игорь Теплов"],["художник","Михаил Гербер"],["свет","Дмитрий Викулов"],["анимация","Михаил Теребиленко"],["роль","художник-технолог сцены"],["программы","SolidWorks, AutoCAD"]],ln:[["entracte.moscow/povod","https://entracte.moscow/povod"]]},
+seagull:{sec:"stage",t:"чайка",m:"2026 · entracte · спектакль в репертуаре",g:["seagull-1.jpg","seagull-2.jpg","seagull-3.jpg"],tx:"В работу входили рабочие чертежи элементов, расчёты отдельных конструкций, схемы перемены декораций и вся документация, необходимая для проведения спектакля.\nСреди изготовленных элементов — кадрирующийся портал-рамка, рассчитанный на сцены разных размеров. Также — проектирование разборных элементов декорации.",fc:[["площадки","Новая сцена Театра на Таганке · Театр Эстрады · Театр им. Вахтангова"],["режиссёр","Владислав Наставшев"],["художник","Валерия Барсукова"],["свет","Руслан Майоров"],["материалы","стальной профиль (труба и уголок), сосновый брус, фанера, зеркальный полистирол, крепёж, поворотные колёса"],["роль","художник-технолог сцены: документация, расчёты, изготовление, логистика"],["программы","SolidWorks, AutoCAD"]],ln:[["entracte.moscow/seagull","https://entracte.moscow/seagull"]]},
+gori:{sec:"stage",t:"гори, гори, моя звезда",m:"2026 · театр на малой бронной, сцена мельникова",g:["gori-1.jpg","gori-2.jpg","gori-3.jpg","gori-4.jpg"],fc:[["режиссёр","Нина Чусова"],["художник по декорациям и костюмам","Анастасия Глебова"],["свет","Иван Виноградов"],["роль","художник-технолог сцены"],["фото","Екатерина Монева"]],ln:[["mbronnaya.ru","https://mbronnaya.ru/performances/gori-gori-moya-zvezda/"]]},
+pn:{sec:"stage",t:"преступление и наказание 1994",m:"2026 · театр на малой бронной",g:["pn-1.jpg","pn-2.jpg"],fc:[["режиссёр и автор инсценировки","Сергей Ходков"],["художник по декорациям и костюмам","Михаил Гербер"],["свет","Иван Васецкий"],["роль","художник-технолог сцены"],["фото","Екатерина Монева"]],ln:[["mbronnaya.ru","https://mbronnaya.ru/performances/prestuplenie-i-nakazanie-1994/"]]},
+novaya:{sec:"stage",t:"новая оптимистическая",m:"2026 · театр на малой бронной",g:["novaya-1.jpg","novaya-2.jpg","novaya-3.jpg","novaya-4.jpg"],fc:[["автор и режиссёр","Константин Богомолов"],["художник по декорациям","Лариса Ломакина"],["свет","Иван Виноградов"],["роль","художник-технолог сцены"],["фото","Екатерина Монева"]],ln:[["mbronnaya.ru","https://mbronnaya.ru/performances/novaya-optimisticheskaya/"]]},
+moskva:{sec:"stage",t:"москва, я люблю тебя",m:"2025 · театр на малой бронной, сцена мельникова",g:["moskva-1.jpg","moskva-2.jpg"],fc:[["режиссёр","Дмитрий Гурьянов"],["художник по декорациям и костюмам","Лариса Ломакина"],["свет","Иван Виноградов"],["роль","художник-технолог сцены"]],ln:[["mbronnaya.ru","https://mbronnaya.ru/performances/moskva-lyublyu-tebya/"]]},
+cherry:{sec:"stage",t:"вишнёвый сад",m:"2026 · театр им. гоголя",g:[],fc:[["режиссёр","Антон Яковлев"],["художник-постановщик","Михаил Гербер"],["роль","художник-технолог сцены"],["статус","в разработке"]]},
+veter:{sec:"stage",t:"ветер никогда не ошибается",m:"2023 · XVI международная летняя театральная школа СТД РФ",g:["veter-1.jpg","veter-2.jpg","veter-3.jpg","veter-4.jpg","veter-5.jpg","veter-6.jpg"],tx:"Спектакль театра теней по книге Тона Теллегена «Письма для избранных» — коллективная работа о странных зверях, живущих в странном лесу и пишущих друг другу странные письма, которые разносит ветер. Создан за две недели, июль 2023.\nВ мои обязанности входили монтаж светового оборудования, световое решение, световая партитура и работа за пультом на спектаклях.",fc:[["площадки","база «Актёр», Звенигород · Театр теней, Москва"],["режиссёр","Анна Иванова-Брашинская"],["консультант по театру теней","Майя Краснопольская"],["роль","художник по свету"],["итог","диплом Союза театральных деятелей России"]],ln:[["leto.stdrf.ru","https://leto.stdrf.ru/school/16/performances/veter-nikogda-ne-oshibaetsya/"]]},
+tochka:{sec:"stage",t:"точка притяжения",m:"digital opera · финал конкурса «театр+наука» · показ 20 февраля 2027 · ведогонь-театр, зеленоград",g:["tochka-3.jpg","tochka-1.jpg","tochka-2.jpg","tochka-4.jpg","tochka-5.jpg"],tx:"история о трёх поколениях, научной одержимости и попытке победить время, когда на кону — жизнь близкого человека. физика управления микромиром становится сценическим образом: зритель видит научное явление, обычно скрытое от глаз, и переживает его как часть драмы.\nсейчас готовы эскизы. автор пьесы — рената насибуллина · режиссёр и композитор — серёжа сирин.",fc:[["жанр","драма на пересечении драматического и музыкального театра — digital opera"],["наука на сцене","диэлектрофорез: неоднородное электрическое поле управляет движением поляризуемых частиц — поле становится образом невидимых сил, влияющих на судьбы героев"],["режиссёр и композитор","Серёжа Сирин"],["автор пьесы","Рената Насибуллина"],["визуализация","Елизавета Серебрякова"]]},
+forest:{sec:"stage",t:"глаз/с леса",m:"спектакль-прогулка · резиденция «театр. искусство. наука», БДТ × МФТИ · премьера — октябрь 2027",g:["forest-stairs.jpg","forest-artifact.jpg","forest-tree.jpg","forest-spectrum.jpg","forest-route.jpg","forest-map.jpg"],tx:"Зритель идёт по лесу, как по Зоне Стругацких: сталкер обещает Золотой шар и исчезает, а дальше группу ведёт сам лес. Деревья в стрессе щёлкают в ультразвуке, и ослабленное дерево звучит громче всех. Контактные датчики на стволах превращают этот сигнал в маршрут.\nГлавный научный интерес проекта — щелчки, которые издают деревья. Их могут воспринимать животные, и эти щелчки меняют их поведение.\nВ рамках проекта ожидается создание прототипа устройства, считывающего биоритмы сосен, а также полевое исследование поведения жука-короеда и муравьёв.\nПо дороге зритель воспринимает лес органами чувств его жителей и не знает, что стал животным. Дрожь ствола: как короед, щелчки коры в виброперчатке. Неслышимое: как ночная бабочка, ультразвук деревьев в наушнике. Чужой взгляд: как муравей, фасеточные линзы, призмы, УФ-свет.",fc:[["роль","художник-постановщик: идея и концепция, визуальное решение, локации, свет, оптические артефакты маршрута"],["команда «Лес»","Елизавета Елгаева — биолог · Виктория Мария Азарова — биолог · Тимофей Соколовский — физик · Александр Гошуков — режиссёр · Елизавета Серебрякова — художник-постановщик"],["площадка","лес Комарово, 60°11′06″ с.ш."],["программа","кейс-чемпионат «Театр. Искусство. Наука», МФТИ × БДТ, 2026"]],ln:[["подробнее о проекте","https://elisaserebro-byte.github.io/Forest-eye/"],["кейс-чемпионат","https://phystech-union.org/kejs-chempionat-teatr-iskusstvo-nauka/"]]},
+unprocessed:{sec:"mixed",t:"unprocessed",m:"digital-работа с алёной васильевой · 2026",vid:"unprocessed.mp4",poster:"unprocessed-1.jpg",g:["unprocessed-2.jpg","unprocessed-3.jpg"],tx:"работа о том, как психика обрабатывает травматичные образы: новости, экраны и ленты ежедневно просачиваются внутрь и возвращаются ночью, смешавшись с личной памятью. вода выходит из машины: образы растворяются в теле и продолжают действовать изнутри. обработка никогда не заканчивается."},
+life:{sec:"mixed",t:"life studio",m:"генеративный инструмент на игре «жизнь» конвея · с анной оверчук и анной коган",poster:"life-prev.jpg",g:[],tx:"эволюция клеточного поля становится детерминированной партитурой. патч переводит поле в звук: 43 тембра, автопартитура балансирует пять слоёв от мелодии до хора, память возвращает мотивы глайдеров. стартовое поле можно задать случайно, нарисовать от руки или собрать из данных смертности возрастных групп по таблицам воз."},
+g1:{sec:"mixed",t:"голова unitree g1",m:"2026 · LYM Robots · преддипломная практика",g:["g1-drawing.png","g1-3.jpg"],tx:"Голова спроектирована как коммерческое решение для трансляции контента: внутри предусмотрено крепление для планшета, которое превращает робота в интерактивную медиаплатформу для промо-мероприятий и обслуживания клиентов.\nКрышки корпуса фиксируются на магнитах, чтобы быстро добраться до электроники.",fc:[["роль","3D-моделирование, печать"],["материалы","PLA, FDM-печать"],["программы","SolidWorks"]]},
+pole30:{sec:"mixed",t:"pole30",m:"победитель конкурса digital-step.art · показ в сколково · декабрь 2026",g:["pole30-1.jpg","pole30-2.jpg"],tx:"световая инсталляция о городе как игре. на цилиндрическом экране — простая графика из точек и штрихов: волны, следы, траектории, словно минимальная карта, на которой город записывает каждый шаг.\nгород можно прочитать как последовательность ходов, где данные о совершённом действии влияют на то, что произойдёт дальше. где проходит граница между самостоятельным выбором человека, правилами городской среды и цифровыми подсказками? и всегда ли цифровой след идёт за человеком — или однажды человек начинает следовать за своим следом?"},
+gulliver:{sec:"mixed",t:"сон гулливера",flip:{n:56,pre:"gul-",t:"презентация вкр · от эскизов роланда ольбетера до рабочих чертежей, сметы и гастрольной документации · листайте"},order:["tx","gal","facts","vid","flip","links"],m:"кинетический макет · диплом Школы-студии МХАТ · 2026 · сейчас — на выставке ВЫПУСК26, арт-паркинг «Зарядье»",vid:"gulliver.mp4",poster:"gulliver-poster.jpg",g:["gulliver-1.jpg","gulliver-2.jpg"],tx:"Интерактивный макет к механической опере по постановке Роланда Ольбетера (2016).\nМакет разыгрывает короткое представление с движущимися марионетками, показывая смену сцен и механику управления. Полный цикл от модели до сборки: куклы и детали системы управления напечатаны на 3D-принтере, свет — светодиоды и диммируемая лента. Полная презентация вкр — 56 слайдов от эскизов до рабочих чертежей — листается ниже на этой странице.",fc:[["роль","полный цикл разработки и изготовления"],["программы","SolidWorks, SketchUp, AutoCAD, Blender, Meshy AI"],["консультанты","Виктор Платонов, Маргарита Аблаева"],["выставки","ВЫПУСК26, арт-паркинг «Зарядье» (сейчас) · «Механика сценического пространства», фойе РАМТ, 29.06–29.08.2026"]],ln:[["анонс","https://t.me/Moscow_Art_Theatre_Studio/6511"]]},
+ramt:{sec:"models",t:"зал РАМТ 1:50",m:"2025 · постоянная экспозиция в кассе РАМТ",g:["ramt.jpg"],tx:"Функциональный макет зрительного зала Российского академического молодёжного театра в масштабе 1:50. По нему зрители выбирают место перед покупкой билета.\nОсобая задача — изящные и реалистичные люстра и настенные бра с диммируемой светодиодной подсветкой.",fc:[["материалы","фанера, краска, цветная бумага, 3D-печать"],["технологии","пайка каркаса люстры, пайка светодиодной подсветки люстры и бра, диммируемое освещение"],["программы","SketchUp, AutoCAD"],["роль","разработка и изготовление"]],ln:[["анонс","https://t.me/ramteatr/12038"]]},
+norma:{sec:"models",t:"норма",m:"макет к опере · курсовой проект, Школа-студия МХАТ · по спектаклю МАМТ, художник-постановщик Мария Трегубова · 2025",g:["norma.jpg"],tx:"Задача — найти пространственное решение и построить художественный макет по уже поставленному спектаклю. Каркас горы — картон, обтянутый термопластиком Worbla, отделка — бумага тишью.",fc:[["материалы","картон, Worbla, бумага тишью, макетные деревья, вата, LED, 3D-печать"],["программы","SketchUp, AutoCAD"],["роль","разработка и изготовление"]],ln:[["анонс","https://t.me/postfact_mxat/1014"]]}
+};
+var DLIST=["vypusk26","mechanics","ramt-model","factory2022","bdt-mipt","vedogon"];
+var D={
+vypusk26:{sec:"exhibitions",t:"ВЫПУСК26 — «Сон Гулливера»",m:"арт-паркинг «Зарядье», Москва · 2026 · сейчас на выставке",tx:"Дипломный кинетический макет к механической опере «Сон Гулливера» по постановке Роланда Ольбетера. Показывается на выставке ВЫПУСК26 в арт-паркинге «Зарядье».",fc:[["статус","на выставке"],["место","арт-паркинг «Зарядье», Москва"]],ln:[["анонс в телеграме","https://t.me/Moscow_Art_Theatre_Studio/6511"]]},
+mechanics:{sec:"exhibitions",t:"Механика сценического пространства",m:"фойе РАМТ, Москва · 29 июня — 29 августа 2026",tx:"Выставка курсовых и дипломных макетов театральных вузов Москвы в фойе Российского академического молодёжного театра.",fc:[["роль","технический директор выставки"],["участие","макет «Сон Гулливера», зал РАМТ 1:50"],["место","фойе РАМТ, Москва"],["срок","29 июня — 29 августа 2026"]]},
+"ramt-model":{sec:"exhibitions",t:"Макет зрительного зала РАМТ 1:50",m:"касса РАМТ, Москва · 2025 · постоянная экспозиция",tx:"Функциональный макет зрительного зала в масштабе 1:50 установлен в кассе РАМТ. По нему зрители выбирают место перед покупкой билета.",fc:[["материалы","фанера, краска, цветная бумага, 3D-печать"],["технологии","пайка, диммируемое освещение"],["программы","SketchUp, AutoCAD"]],ln:[["анонс в телеграме","https://t.me/ramteatr/12038"]]},
+factory2022:{sec:"exhibitions",t:"Забыть — значит быть — «Синдром потери кота»",m:"ЦТИ «Фабрика», Москва · 2022",tx:"Инсталляция на фестивале «Забыть — значит быть». Многослойная световая композиция из восемнадцати полотен с эффектом бесконечного ухода вглубь.",fc:[["роль","художник по свету"],["площадка","ЦТИ «Фабрика», Москва"]]},
+"bdt-mipt":{sec:"cv",t:"театр. искусство. наука",m:"резидент · БДТ × МФТИ · 2026",tx:"Резиденция Большого драматического театра и МФТИ: четыре недели работы над спектаклем-прогулкой по лесу, где деревья щёлкают в ультразвуке, а маршрут выбирают биоакустика и оптические артефакты.",fc:[["роль","художник-постановщик «Глаз/с леса»"],["команда","биологи, физик, режиссёр, художник-постановщик"],["площадка","лес Комарово"]],ln:[["подробнее о проекте","https://elisaserebro-byte.github.io/Forest-eye/"],["кейс-чемпионат","https://phystech-union.org/kejs-chempionat-teatr-iskusstvo-nauka/"]]},
+vedogon:{sec:"cv",t:"театр + наука",m:"финалист лаборатории · ведогонь-театр, Зеленоград · показ — февраль 2027",tx:"Лаборатория сценографии и науки на базе Ведогонь-театра в Зеленограде. Спектакль о физике, биологии и ответственности исследователя.",fc:[["роль","художник-сценограф"],["место","ведогонь-театр, Зеленоград"],["статус","финалист лаборатории · показ — февраль 2027"]]}
+};
+var LIFECARD='<div class="item w life" style="margin:0 0 24px"><div class="ph lit"><canvas id="life-cv"></canvas><div class="life-ui"><button data-l="play">▶</button><button data-l="step">+1</button><button data-l="rand">случайно</button><button data-l="clear">очистить</button><button data-l="snd">звук: вкл</button></div></div><p>life studio · игра «жизнь» в браузере · рисуйте клетки и запускайте эволюцию — рождения звучат</p></div>';
+function workp(id,w){
+ var s0=S.find(function(s){return s.id===w.sec});
+ var out='<a class="back" href="#'+w.sec+'">← назад · '+esc(s0.t.toLowerCase())+'</a><h1 class="t lit">'+esc(w.t)+'</h1><p class="note">'+esc(w.m)+'</p>';
+ var blocks={
+  tx:function(){return w.tx?w.tx.split('\n').map(function(p){return '<p class="note" style="margin:0 0 14px">'+esc(p)+'</p>'}).join(''):''},
+  life:function(){return id==="life"?LIFECARD:''},
+  vid:function(){return w.vid?'<div class="item w vid" style="margin:0 0 24px" data-vid><div class="ph lit"><video src="'+w.vid+'" poster="'+w.poster+'" preload="metadata" playsinline></video><span class="play" aria-hidden="true"><span><i></i></span></span></div><p>'+esc(w.t)+' · видео</p></div>':''},
+  gal:function(){var g=(w.g||[]).map(function(im,i){return '<figure class="item'+(i==0&&w.g.length>1?' w':'')+'" style="margin:0"><div class="ph lit"><img src="'+im+'" alt="" loading="lazy"></div></figure>'}).join('');return g?'<div class="grid">'+g+'</div>':''},
+  facts:function(){return w.fc?'<dl class="wfacts">'+w.fc.map(function(f){return '<div><dt>'+esc(f[0])+'</dt><dd>'+esc(f[1])+'</dd></div>'}).join('')+'</dl>':''},
+  links:function(){return w.ln?'<div class="wlinks">'+w.ln.map(function(l){return '<a href="'+l[1]+'" target="_blank" rel="noopener">'+esc(l[0])+' ↗</a>'}).join('')+'</div>':''},
+  flip:function(){return w.flip?flipHtml(w.flip):''}
+ };
+ (w.order||['tx','life','vid','gal','facts','links','flip']).forEach(function(k){out+=blocks[k]()});
+ if(!w.g.length&&!w.vid&&id!=="life")out+='<p class="note">работа в разработке — страница наполнится, как только спектакль поставят.</p>';
+ var nav=W[id]?WORKLIST:DLIST,k=nav.indexOf(id),nid=nav[(k+1)%nav.length];
+ out+='<div class="next"><span>следующая работа</span><a href="#'+nid+'">'+esc((W[nid]||D[nid]).t)+'</a></div>';
+ app.innerHTML='<section class="sec">'+out+'</section>';
+}
+function route(){
+var h=location.hash.slice(1);
+if(W[h]||D[h]){var ww=W[h]||D[h];var s0=S.find(function(s){return s.id===ww.sec});workp(h,ww);acc(s0?s0.a:"#8b52ff");if(h==="life")setupLife();else stopLife();window.scrollTo(0,0);return}
+var i=S.findIndex(function(s){return s.id===h});
+if(i<0){home();acc("#8b52ff")}else{sec(i);acc(S[i].a)}
+if(i>=0&&S[i].id==="mixed")setupLife();else stopLife();
+window.scrollTo(0,0);
+}
+function acc(c){document.documentElement.style.setProperty("--acc",c)}
+function pick(e){var a=e.target.closest&&e.target.closest("[data-a]");if(a)acc(a.dataset.a)}
+app.addEventListener("mouseover",pick);app.addEventListener("focusin",pick);
+app.addEventListener("click",function(e){var d=e.target.closest&&e.target.closest("[data-vid]");if(d){var v=d.querySelector("video"),p=d.querySelector(".play");if(v){if(v.paused){p.style.opacity=0;v.setAttribute("controls","");v.play()}else{v.pause()}return}}var f=e.target.closest&&e.target.closest("[data-fnav]"),box=e.target.closest&&e.target.closest("[data-flip]");if(f&&box)flipGo(box,+f.dataset.fnav);else if(box&&e.target.classList&&e.target.classList.contains("flip-img"))flipGo(box,1)});
+function flipGo(box,d){var n=+box.dataset.n,cur=+box.dataset.cur||1,nxt=(cur-1+d+n)%n+1;box.dataset.cur=nxt;box.querySelector("img").src=box.dataset.pre+("0"+nxt).slice(-2)+".jpg";box.querySelector(".flip-count").textContent=nxt+" / "+n;var pi=new Image();pi.src=box.dataset.pre+("0"+(nxt%n+1)).slice(-2)+".jpg"}
+window.addEventListener("hashchange",route);route();
+var L={x:innerWidth*.6,y:innerHeight*.5,tx:innerWidth*.6,ty:innerHeight*.5},auto=matchMedia("(hover:none)").matches,reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+addEventListener("pointermove",function(e){auto=false;L.tx=e.clientX;L.ty=e.clientY});
+var gel=document.querySelector(".gel"),G={x:innerWidth*.6,y:innerHeight*.4};
+function frame(t){
+if(auto){L.tx=innerWidth*(.5+.4*Math.sin(t/2200));L.ty=innerHeight*(.55+.3*Math.sin(t/1700+1))}
+L.x+=(L.tx-L.x)*.12;L.y+=(L.ty-L.y)*.12;G.x+=(L.x-G.x)*.05;G.y+=(L.y-G.y)*.05;gel.style.setProperty("--gx",G.x+"px");gel.style.setProperty("--gy",G.y+"px");
+document.querySelectorAll(".lit").forEach(function(el){var r=el.getBoundingClientRect();el.style.setProperty("--mx",(L.x-r.left)+"px");el.style.setProperty("--my",(L.y-r.top)+"px")});
+requestAnimationFrame(frame)}
+if(!reduce)requestAnimationFrame(frame);
+</script>
+<script src="life.js"></script>
+</body>
+</html>
