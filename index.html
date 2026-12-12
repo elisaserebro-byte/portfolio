@@ -175,15 +175,15 @@ var S=[
 ];
 var app=document.getElementById("app");
 var LANG=localStorage.getItem("lang")||"ru";
-function L(s){if(typeof s!=="string")return s;var i=s.indexOf("\u2016");return LANG==="en"&&i>-1?s.slice(i+1):s}
+function TR(s){if(typeof s!=="string")return s;var i=s.indexOf("\u2016");if(LANG==="en")return i>-1?s.slice(i+1):s;return i>-1?s.slice(0,i):s}
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 function cnt(s){if(s.cv)return"CV";if(s.rows)return s.rows.length;if(LISTS[s.id])return LISTS[s.id].reduce(function(a,g){return a+g[1].length},0);return s.g.reduce(function(a,x){return a+x.items.length},0)}
 function home(){
-app.innerHTML='<section class="home"><div class="fig lit"><img src="portrait-fig.png" alt=""></div><ul class="menu">'+S.map(function(s){return '<li><a href="#'+s.id+'" data-a="'+s.a+'"><span class="t lit">'+esc(L(s.t))+'</span><small>'+cnt(s)+'</small></a></li>'}).join("")+'</ul></section>';
+app.innerHTML='<section class="home"><div class="fig lit"><img src="portrait-fig.png" alt=""></div><ul class="menu">'+S.map(function(s){return '<li><a href="#'+s.id+'" data-a="'+s.a+'"><span class="t lit">'+esc(TR(s.t))+'</span><small>'+cnt(s)+'</small></a></li>'}).join("")+'</ul></section>';
 }
-function row(r){return r?'<div class="rows">'+r.map(function(x){var inner='<span>'+esc(L(x[0]))+'</span><b>'+esc(L(x[1]))+'</b><span>'+esc(L(x[2]))+'</span>';return x[3]?'<a class="row" href="#'+x[3]+'">'+inner+'</a>':'<div class="row">'+inner+'</div>'}).join('')+'</div>':''}
-function rowExp(r){return '<div class="rows">'+r.map(function(x){return '<div class="row"><span>'+esc(x[0])+'</span><span class="wco"><b>'+esc(L(x[2]))+'</b><small>'+esc(L(x[1]))+'</small></span>'+(x[3]?'<span class="rd">'+esc(L(x[3]))+'</span>':'')+'</div>'}).join('')+'</div>'}
-function cvp(s){return '<h2 class="grp">Образование</h2>'+rowExp(s.edu)+'<h2 class="grp">Опыт</h2>'+rowExp(s.exp)+'<h2 class="grp">Лаборатории</h2>'+row(s.labs)+'<h2 class="grp">Навыки</h2><ul class="sk">'+s.skills.map(function(k){var p=L(k).split(' — ');return '<li><b>'+esc(p[0])+'</b>'+(p[1]?' — '+esc(p[1]):'')+'</li>'}).join('')+'</ul>'}
+function row(r){return r?'<div class="rows">'+r.map(function(x){var inner='<span>'+esc(TR(x[0]))+'</span><b>'+esc(TR(x[1]))+'</b><span>'+esc(TR(x[2]))+'</span>';return x[3]?'<a class="row" href="#'+x[3]+'">'+inner+'</a>':'<div class="row">'+inner+'</div>'}).join('')+'</div>':''}
+function rowExp(r){return '<div class="rows">'+r.map(function(x){return '<div class="row"><span>'+esc(x[0])+'</span><span class="wco"><b>'+esc(TR(x[2]))+'</b><small>'+esc(TR(x[1]))+'</small></span>'+(x[3]?'<span class="rd">'+esc(TR(x[3]))+'</span>':'')+'</div>'}).join('')+'</div>'}
+function cvp(s){return '<h2 class="grp">Образование</h2>'+rowExp(s.edu)+'<h2 class="grp">Опыт</h2>'+rowExp(s.exp)+'<h2 class="grp">Лаборатории</h2>'+row(s.labs)+'<h2 class="grp">Навыки</h2><ul class="sk">'+s.skills.map(function(k){var p=TR(k).split(' — ');return '<li><b>'+esc(p[0])+'</b>'+(p[1]?' — '+esc(p[1]):'')+'</li>'}).join('')+'</ul>'}
 function itemHtml(it,i){
  var wid=it.id||IMG2ID[it.img];
  if(it.life){
@@ -227,12 +227,12 @@ function setupLife(){
  var onR=function(){if(!cv.isConnected){window.removeEventListener("resize",onR);return}fit()};
  window.addEventListener("resize",onR);
 }
-function flipHtml(f){return '<div class="flipbox" data-flip data-n="'+f.n+'" data-cur="1" data-pre="'+f.pre+'"><img class="flip-img" src="'+f.pre+'01.jpg" alt="" loading="lazy"><button class="flip-prev" data-fnav="-1">←</button><button class="flip-next" data-fnav="1">→</button><span class="flip-count">1 / '+f.n+'</span></div><p style="margin:8px 0 0;font-size:13px;color:var(--dim)">'+esc(L(f.t))+'</p>'}
+function flipHtml(f){return '<div class="flipbox" data-flip data-n="'+f.n+'" data-cur="1" data-pre="'+f.pre+'"><img class="flip-img" src="'+f.pre+'01.jpg" alt="" loading="lazy"><button class="flip-prev" data-fnav="-1">←</button><button class="flip-next" data-fnav="1">→</button><span class="flip-count">1 / '+f.n+'</span></div><p style="margin:8px 0 0;font-size:13px;color:var(--dim)">'+esc(TR(f.t))+'</p>'}
 function sec(i){
 var s=S[i],p=S[(i+1)%S.length],out="";
-out=row(s.rows)+(s.cv?cvp(s):"");if(LISTS[s.id]){LISTS[s.id].forEach(function(gr){var rows=gr[1].map(function(id){var w=W[id];var th=w.poster||w.g[0];return '<a class="wrow" href="#'+id+'"><span class="wthumb">'+(w.vid?'<i class="wplay"></i>':'')+(th?'<img src="'+th+'" alt="" loading="lazy">':'')+'</span><span class="wmeta"><b>'+esc(L(w.t))+'</b><small>'+esc(L(w.m))+'</small></span><span class="warr">→</span></a>'}).join("");out+=(gr[0]?'<h2 class="grp">'+esc(L(gr[0]))+'</h2>':'')+'<div class="wlist">'+rows+'</div>'})}else{(s.g||[]).forEach(function(g){var items=g.items.map(itemHtml).join("");
+out=row(s.rows)+(s.cv?cvp(s):"");if(LISTS[s.id]){LISTS[s.id].forEach(function(gr){var rows=gr[1].map(function(id){var w=W[id];var th=w.poster||w.g[0];return '<a class="wrow" href="#'+id+'"><span class="wthumb">'+(w.vid?'<i class="wplay"></i>':'')+(th?'<img src="'+th+'" alt="" loading="lazy">':'')+'</span><span class="wmeta"><b>'+esc(TR(w.t))+'</b><small>'+esc(TR(w.m))+'</small></span><span class="warr">→</span></a>'}).join("");out+=(gr[0]?'<h2 class="grp">'+esc(TR(gr[0]))+'</h2>':'')+'<div class="wlist">'+rows+'</div>'})}else{(s.g||[]).forEach(function(g){var items=g.items.map(itemHtml).join("");
 out+=(g.t?'<h2 class="grp">'+esc(g.t)+'</h2>':'')+'<div class="grid">'+items+'</div>';})}if(s.flip)out+=flipHtml(s.flip);
-app.innerHTML='<section class="sec"><a class="back" href="#home">'+(LANG==='en'?'Back':'Назад')+'</a><h1 class="t lit">'+esc(L(s.t))+'</h1>'+L(s.n).split('\n').map(function(p){return '<p class="note">'+esc(p)+'</p>'}).join('')+out+'<div class="next"><span>'+(LANG==='en'?'next':'дальше')+'</span><a href="#'+p.id+'">'+esc(L(p.t))+'</a></div></section>';
+app.innerHTML='<section class="sec"><a class="back" href="#home">'+(LANG==='en'?'Back':'Назад')+'</a><h1 class="t lit">'+esc(TR(s.t))+'</h1>'+TR(s.n).split('\n').map(function(p){return '<p class="note">'+esc(p)+'</p>'}).join('')+out+'<div class="next"><span>'+(LANG==='en'?'next':'дальше')+'</span><a href="#'+p.id+'">'+esc(TR(p.t))+'</a></div></section>';
 }
 var IMG2ID={"povod-1.jpg":"povod","seagull-1.jpg":"seagull","gori-2.jpg":"gori","pn-2.jpg":"pn","novaya-2.jpg":"novaya","moskva-1.jpg":"moskva","veter-1.jpg":"veter","unprocessed-1.jpg":"unprocessed","g1-drawing.png":"g1","tochka-3.jpg":"tochka","forest-stairs.jpg":"forest","gulliver-poster.jpg":"gulliver","pole30-1.jpg":"pole30"};
 var WORKLIST=["tochka","forest","veter","povod","seagull","gori","pn","novaya","moskva","cherry","gulliver","unprocessed","life","pole30","g1"];
@@ -268,20 +268,20 @@ vedogon:{sec:"cv",t:"театр + наука‖theatre + science",m:"финал�
 var LIFECARD='<div class="item w life" style="margin:0 0 24px"><div class="ph lit"><canvas id="life-cv"></canvas><div class="life-ui"><button data-l="play">▶</button><button data-l="step">+1</button><button data-l="rand">случайно</button><button data-l="clear">очистить</button><button data-l="snd">звук: вкл</button></div></div><p>life studio · игра «жизнь» в браузере · рисуйте клетки и запускайте эволюцию — рождения звучат</p></div>';
 function workp(id,w){
  var s0=S.find(function(s){return s.id===w.sec});
- var out='<a class="back" href="#'+w.sec+'">'+(LANG==='en'?'← back · ':'← назад · ')+esc(L(s0.t).toLowerCase())+'</a><h1 class="t lit">'+esc(L(w.t))+'</h1><p class="note">'+esc(L(w.m))+'</p>';
+ var out='<a class="back" href="#'+w.sec+'">'+(LANG==='en'?'← back · ':'← назад · ')+esc(TR(s0.t).toLowerCase())+'</a><h1 class="t lit">'+esc(TR(w.t))+'</h1><p class="note">'+esc(TR(w.m))+'</p>';
  var blocks={
-  tx:function(){return w.tx?L(w.tx).split('\n').map(function(p){return '<p class="note" style="margin:0 0 14px">'+esc(p)+'</p>'}).join(''):''},
+  tx:function(){return w.tx?TR(w.tx).split('\n').map(function(p){return '<p class="note" style="margin:0 0 14px">'+esc(p)+'</p>'}).join(''):''},
   life:function(){return id==="life"?LIFECARD:''},
-  vid:function(){return w.vid?'<div class="item w vid" style="margin:0 0 24px" data-vid><div class="ph lit"><video src="'+w.vid+'" poster="'+w.poster+'" preload="metadata" playsinline></video><span class="play" aria-hidden="true"><span><i></i></span></span></div><p>'+esc(L(w.t))+' · '+(LANG==='en'?'video':'видео')+'</p></div>':''},
+  vid:function(){return w.vid?'<div class="item w vid" style="margin:0 0 24px" data-vid><div class="ph lit"><video src="'+w.vid+'" poster="'+w.poster+'" preload="metadata" playsinline></video><span class="play" aria-hidden="true"><span><i></i></span></span></div><p>'+esc(TR(w.t))+' · '+(LANG==='en'?'video':'видео')+'</p></div>':''},
   gal:function(){var g=(w.g||[]).map(function(im,i){return '<figure class="item'+(i==0&&w.g.length>1?' w':'')+'" style="margin:0"><div class="ph lit"><img src="'+im+'" alt="" loading="lazy"></div></figure>'}).join('');return g?'<div class="grid">'+g+'</div>':''},
-  facts:function(){return w.fc?'<dl class="wfacts">'+w.fc.map(function(f){return '<div><dt>'+esc(L(f[0]))+'</dt><dd>'+esc(L(f[1]))+'</dd></div>'}).join('')+'</dl>':''},
-  links:function(){return w.ln?'<div class="wlinks">'+w.ln.map(function(l){return '<a href="'+l[1]+'" target="_blank" rel="noopener">'+esc(L(l[0]))+' ↗</a>'}).join('')+'</div>':''},
+  facts:function(){return w.fc?'<dl class="wfacts">'+w.fc.map(function(f){return '<div><dt>'+esc(TR(f[0]))+'</dt><dd>'+esc(TR(f[1]))+'</dd></div>'}).join('')+'</dl>':''},
+  links:function(){return w.ln?'<div class="wlinks">'+w.ln.map(function(l){return '<a href="'+l[1]+'" target="_blank" rel="noopener">'+esc(TR(l[0]))+' ↗</a>'}).join('')+'</div>':''},
   flip:function(){return w.flip?flipHtml(w.flip):''}
  };
  (w.order||['tx','life','vid','gal','facts','links','flip']).forEach(function(k){out+=blocks[k]()});
  if(!w.g.length&&!w.vid&&id!=="life")out+='<p class="note">'+(LANG==='en'?'work in progress — this page will fill up once the show premieres.':'работа в разработке — страница наполнится, как только спектакль поставят.')+'</p>';
  var nav=W[id]?WORKLIST:DLIST,k=nav.indexOf(id),nid=nav[(k+1)%nav.length];
- out+='<div class="next"><span>'+(LANG==='en'?'next work':'следующая работа')+'</span><a href="#'+nid+'">'+esc(L((W[nid]||D[nid]).t))+'</a></div>';
+ out+='<div class="next"><span>'+(LANG==='en'?'next work':'следующая работа')+'</span><a href="#'+nid+'">'+esc(TR((W[nid]||D[nid]).t))+'</a></div>';
  app.innerHTML='<section class="sec">'+out+'</section>';
 }
 function route(){
