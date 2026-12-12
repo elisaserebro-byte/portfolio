@@ -17,7 +17,7 @@ var D={
 /* работы */
 "Повод остаться":"A Reason to Stay","Чайка":"The Seagull","Гори, гори, моя звезда":"Burn, Burn, My Star","Преступление и наказание 1994":"Crime and Punishment 1994",
 "Новая оптимистическая":"The New Optimistic","Москва, я люблю тебя":"Moscow, I Love You","Вишнёвый сад":"The Cherry Orchard","Ветер никогда не ошибается":"The Wind Is Never Wrong",
-"Точка притяжения":"Point of Attraction","Глаз/с леса":"Eye/Wood of the Forest","Голова unitree g1":"Unitree G1 head","Сон гулливера":"Gulliver’s Dream","норма":"Norma","зал рамт 1:50":"RAMT auditorium 1:50",
+"Точка притяжения":"Point of Attraction","Глаз/с леса":"Eye of the Forest","Голова unitree g1":"Unitree G1 head","Сон гулливера":"Gulliver’s Dream","норма":"Norma","зал рамт 1:50":"RAMT auditorium 1:50",
 "театр на малой бронной":"Malaya Bronnaya Theatre","театр на малой бронной, сцена мельникова":"Malaya Bronnaya Theatre, Melnikov Stage","театр им. гоголя":"Gogol Theatre",
 "летняя школа СТД РФ":"STD RF summer school","XVI международная летняя театральная школа СТД РФ":"16th International Summer Theatre School of the STD RF","в разработке":"in development",
 "спектакль в репертуаре":"in repertoire","резиденция БДТ × МФТИ":"BDT × MIPT residency","премьера — 2027":"premiere — 2027","премьера — октябрь 2027":"premiere — October 2027",
@@ -32,7 +32,7 @@ var D={
 "Механика сценического пространства — технический директор выставки":"Mechanics of Stage Space — technical director of the exhibition","Механика сценического пространства":"Mechanics of Stage Space",
 "фойе РАМТ, Москва":"RAMT foyer, Moscow","Макет зрительного зала РАМТ 1:50":"RAMT auditorium model 1:50","касса РАМТ, Москва":"RAMT box office, Moscow",
 "Забыть — значит быть — инсталляция «Синдром потери кота»":"To Forget Is To Be — installation “Lost Cat Syndrome”","Забыть — значит быть — «Синдром потери кота»":"To Forget Is To Be — “Lost Cat Syndrome”","ЦТИ «Фабрика», Москва":"Fabrika CTI, Moscow",
-"Театр. искусство. наука":"theatre. art. science","Театр + наука":"theatre + science","резидент":"resident","на выставке":"on view",
+"Театр. Искусство. Наука":"Theatre. Art. Science","Театр + наука":"theatre + science","резидент":"resident","на выставке":"on view",
 /* подписи фактов */
 "роль":"role","режиссёр":"director","художник":"designer","свет":"lighting","анимация":"animation","фото":"photo","площадки":"venues","площадка":"venue","программы":"software","программа":"programme","материалы":"materials",
 "технологии":"techniques","итог":"outcome","жанр":"genre","статус":"status","место":"venue","срок":"dates","участие":"participation","курс":"course","предмет":"subject","руководитель":"supervisor","консультанты":"advisors",
@@ -70,7 +70,7 @@ var D={
 "life studio · игра «жизнь» в браузере · рисуйте клетки и запускайте эволюцию — рождения звучат":"life studio · the Game of Life in the browser · draw cells and start the evolution — births make sound",
 "Звучание":"Sound","Простые звуки рождения":"Simple birth sounds","Автопартитура":"Auto-score","бас и фон":"bass and pad","сканер":"scanner","Глайдер":"Glider","Улей":"Beehive","Буханка":"Loaf","Лодка":"Boat","Ванна":"Tub","Пруд":"Pond","Кораблик":"Ship","Поглотитель":"Eater","Жаба":"Toad","Маяк":"Beacon","Пульсар":"Pulsar"
 };
-var PEOPLE=/^(режиссёр|художник|свет|анимация|фото|автор пьесы|режиссёр и композитор|художник по декорациям( и костюмам)?|художник-постановщик|автор и режиссёр|режиссёр и автор инсценировки|консультант по театру теней|консультанты|визуализация|руководитель)$/;
+D["Театр. Искусство. Наука — резидент, художник-постановщик «Глаз/с леса»"]="Theatre. Art. Science residency · stage director of «Eye of the Forest»";D["Театр + Наука — финалист лаборатории, художник-сценограф"]="Theatre + Science — laboratory finalist, scenographer";D["«От идеи до концепции мультимедийной инсталляций», интенсив"]="«From Idea to Concept of Multimedia Installations», intensive";D["Опыт"]="Experience";D["Лаборатории"]="Laboratories";D["Образование"]="Education";D["Навыки"]="Skills";var PEOPLE=/^(режиссёр|художник|свет|анимация|фото|автор пьесы|режиссёр и композитор|художник по декорациям( и костюмам)?|художник-постановщик|автор и режиссёр|режиссёр и автор инсценировки|консультант по театру теней|консультанты|визуализация|руководитель)$/;
 var P=(typeof LANG_P!=="undefined")?LANG_P:{};if(typeof LANG_E!=="undefined")for(var e in LANG_E)D[e]=LANG_E[e];
 var DL={};for(var k in D)DL[k.toLowerCase()]=D[k];
 var A="абвгдеёжзийклмнопрстуфхцчшщъыьэюя",Z=["a","b","v","g","d","e","yo","zh","z","i","y","k","l","m","n","o","p","r","s","t","u","f","kh","ts","ch","sh","shch","","y","","e","yu","ya"];
