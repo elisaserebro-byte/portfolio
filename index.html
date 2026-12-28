@@ -137,7 +137,15 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;mi
 .grid.g2 .item{grid-column:span 2}
 .grid.g2 .item.w{grid-column:1/-1}
 @media (min-width:860px){.grid.g2 .item.w{grid-column:span 3}}
-@media (prefers-reduced-motion:reduce){.menu a{transition:none}}
+.grp.cv-line,.next.cv-line{position:relative}
+.cv-fig{position:absolute;right:clamp(10px,3.5vw,52px);width:auto;display:block;user-select:none;filter:grayscale(1) contrast(1.18) brightness(.94) drop-shadow(0 0 18px rgba(176,30,69,.28));transition:filter .45s ease}
+.cv-fig:hover{filter:grayscale(.15) contrast(1.08) brightness(1.02) drop-shadow(0 0 24px rgba(176,30,69,.45))}
+.cv-fig-stand{bottom:100%;height:clamp(125px,18vw,245px);margin-bottom:-2px}
+.cv-scale{position:absolute;bottom:calc(100% + 6px);right:clamp(4px,1.5vw,20px);font:500 10px/1 var(--sans);font-style:normal;letter-spacing:.14em;color:var(--acc);opacity:.7;pointer-events:none}
+.cv-fig-sit{bottom:100%;height:clamp(120px,17vw,225px);margin-bottom:-1px}
+@media (max-width:859px){.next.cv-line{margin-top:148px}.cv-fig-sit{height:126px;right:6px}}
+@media (max-width:720px){.cv-fig-stand{height:112px;right:4px}.cv-scale{display:none}}
+@media (prefers-reduced-motion:reduce){.menu a,.cv-fig{transition:none}}
 .rows .row>span:first-child{grid-column:1}
 .rows .row>b{grid-column:2}
 </style>
@@ -189,7 +197,7 @@ app.innerHTML='<section class="home"><div class="fig lit"><img src="portrait-fig
 }
 function row(r){return r?'<div class="rows">'+r.map(function(x){var inner='<span>'+esc(TR(x[0]))+'</span><b>'+esc(TR(x[1]))+'</b><span>'+esc(TR(x[2]))+'</span>';return x[3]?'<a class="row" href="#'+x[3]+'">'+inner+'</a>':'<div class="row">'+inner+'</div>'}).join('')+'</div>':''}
 function rowExp(r){return '<div class="rows">'+r.map(function(x){return '<div class="row"><span>'+esc(x[0])+'</span><span class="wco"><b>'+esc(TR(x[2]))+'</b><small>'+esc(TR(x[1]))+'</small></span>'+(x[3]?'<span class="rd">'+esc(TR(x[3]))+'</span>':'')+'</div>'}).join('')+'</div>'}
-function cvp(s){return '<h2 class="grp">'+(LANG==='en'?'Education':'Образование')+'</h2>'+rowExp(s.edu)+'<h2 class="grp">'+(LANG==='en'?'Experience':'Опыт')+'</h2>'+rowExp(s.exp)+'<h2 class="grp">'+(LANG==='en'?'Laboratories':'Лаборатории')+'</h2>'+row(s.labs)+'<h2 class="grp">'+(LANG==='en'?'Skills':'Навыки')+'</h2><ul class="sk">'+s.skills.map(function(k){var p=TR(k).split(' — ');return '<li><b>'+esc(p[0])+'</b>'+(p[1]?' — '+esc(p[1]):'')+'</li>'}).join('')+'</ul>'}
+function cvp(s){return '<h2 class="grp cv-line">'+(LANG==='en'?'Education':'Образование')+'<img class="cv-fig cv-fig-stand" src="me-stand.webp" alt=""><i class="cv-scale" aria-hidden="true">1:1</i></h2>'+rowExp(s.edu)+'<h2 class="grp">'+(LANG==='en'?'Experience':'Опыт')+'</h2>'+rowExp(s.exp)+'<h2 class="grp">'+(LANG==='en'?'Laboratories':'Лаборатории')+'</h2>'+row(s.labs)+'<h2 class="grp">'+(LANG==='en'?'Skills':'Навыки')+'</h2><ul class="sk">'+s.skills.map(function(k){var p=TR(k).split(' — ');return '<li><b>'+esc(p[0])+'</b>'+(p[1]?' — '+esc(p[1]):'')+'</li>'}).join('')+'</ul>'}
 function itemHtml(it,i){
  var wid=it.id||IMG2ID[it.img];
  if(it.life){
@@ -238,7 +246,7 @@ function sec(i){
 var s=S[i],p=S[(i+1)%S.length],out="";
 out=row(s.rows)+(s.cv?cvp(s):"");if(LISTS[s.id]){LISTS[s.id].forEach(function(gr){var rows=gr[1].map(function(id){var w=W[id];var th=w.thumb||w.poster||w.g[0];return '<a class="wrow" href="#'+id+'"><span class="wthumb">'+(w.vid?'<i class="wplay"></i>':'')+(th?'<img src="'+th+'" alt="" loading="lazy">':'')+'</span><span class="wmeta"><b>'+esc(TR(w.t))+'</b><small>'+esc(TR(w.m))+'</small></span><span class="warr">→</span></a>'}).join("");out+=(gr[0]?'<h2 class="grp">'+esc(TR(gr[0]))+'</h2>':'')+'<div class="wlist">'+rows+'</div>'})}else{(s.g||[]).forEach(function(g){var items=g.items.map(itemHtml).join("");
 out+=(g.t?'<h2 class="grp">'+esc(g.t)+'</h2>':'')+'<div class="grid">'+items+'</div>';})}if(s.flip)out+=flipHtml(s.flip);
-app.innerHTML='<section class="sec"><a class="back" href="#home">'+(LANG==='en'?'Back':'Назад')+'</a><h1 class="t lit">'+esc(TR(s.t))+'</h1>'+TR(s.n).split('\n').map(function(p){return '<p class="note">'+esc(p)+'</p>'}).join('')+out+'<div class="next"><span>'+(LANG==='en'?'next':'дальше')+'</span><a href="#'+p.id+'">'+esc(TR(p.t))+'</a></div></section>';
+app.innerHTML='<section class="sec"><a class="back" href="#home">'+(LANG==='en'?'Back':'Назад')+'</a><h1 class="t lit">'+esc(TR(s.t))+'</h1>'+TR(s.n).split('\n').map(function(p){return '<p class="note">'+esc(p)+'</p>'}).join('')+out+'<div class="next'+(s.cv?' cv-line':'')+'">'+(s.cv?'<img class="cv-fig cv-fig-sit" src="me-sit.webp" alt="">':'')+'<span>'+(LANG==='en'?'next':'дальше')+'</span><a href="#'+p.id+'">'+esc(TR(p.t))+'</a></div></section>';
 }
 var IMG2ID={"povod-1.jpg":"povod","seagull-1.jpg":"seagull","gori-2.jpg":"gori","pn-2.jpg":"pn","novaya-2.jpg":"novaya","moskva-1.jpg":"moskva","veter-1.jpg":"veter","unprocessed-1.jpg":"unprocessed","g1-drawing.png":"g1","tochka-3.jpg":"tochka","forest-stairs.jpg":"forest","gulliver-poster.jpg":"gulliver","pole30-1.jpg":"pole30","utrata-1.jpg":"utrata"};
 var WORKLIST=["tochka","forest","veter","povod","seagull","gori","pn","novaya","moskva","cherry","utrata","gulliver","unprocessed","life","pole30","g1"];
